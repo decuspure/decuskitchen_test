@@ -113,6 +113,14 @@ body{overflow-x:clip}
 .dd:not(:hover):not(:focus-within) .ddm a{transition-delay:0s}
 .mmn .mh{padding:14px 18px 6px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
 .mmn a.ms{padding:10px 18px 10px 32px;border-bottom:0}
+.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,96px);align-items:center;padding:clamp(32px,4vw,64px) 0}
+.st .k2{margin:0 0 16px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+.st h2{margin:0 0 20px;font-size:clamp(32px,3.4vw,52px);line-height:1.05;font-weight:300}
+.st p{margin:0 0 8px;font-size:18px;line-height:1.6}
+.st .lk{margin-top:20px;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+.st .map{position:relative;aspect-ratio:4/3;background:#f2f2f2}
+.st .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.05)}
+@media(max-width:760px){.st{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -135,22 +143,29 @@ body{overflow-x:clip}
 </header>
 <main class="wrap">
 <section class="ph"><p class="k">Mağazalarımız</p><h1>Sizi ağırlamak isteriz.</h1><p class="i">Mağazalarımızda bir kahve eşliğinde mutfağınızı birlikte düşünelim; malzemelere dokunun, mekânı yerinde görün.</p></section>
-<div style="display: flex; gap: 64px; flex-wrap: wrap; border-top: 1px solid #000; margin-bottom: 72px;">
-      <div style="flex: 2 1 480px; padding-top: 32px;">
-        <p style="margin: 0 0 16px; font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;">Flagship Store</p>
-        <h2 style="margin: 0 0 20px; font-size: clamp(32px, 3.4vw, 52px); line-height: 1.05; font-weight: 300;">İstanbul — Etiler</h2>
-        <p style="margin: 0 0 8px; font-size: 18px; line-height: 1.6;">Levent Mah. Ebulula Mardin Cad. No: 13–15<br>Etiler / İstanbul</p>
-        <p style="margin: 0 0 8px; font-size: 18px; line-height: 1.6;"><a class="ul" href="tel:+902123252000">0212 325 20 00</a></p>
-        <p style="margin: 0 0 24px; font-size: 18px; line-height: 1.6;">Pazartesi–Cumartesi, 08:30–19:00</p>
-        <a class="ul" href="https://www.google.com/maps/search/?api=1&amp;query=Ebulula+Mardin+Cad.+No+13+Etiler+%C4%B0stanbul" style="font-size: 13px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;">Haritada aç →</a>
+<div class="stores">
+    <article class="st">
+      <div>
+        <p class="k2">Flagship Store</p>
+        <h2>İstanbul — Etiler</h2>
+        <p>Levent Mah. Ebulula Mardin Cad. No: 13–15<br>Etiler / İstanbul</p>
+        <p><a class="ul" href="tel:+902123252000">0212 325 20 00</a></p>
+        <p>Pazartesi–Cumartesi, 08:30–19:00</p>
+        <p class="lk"><a class="ul" href="https://www.google.com/maps/search/?api=1&amp;query=Ebulula+Mardin+Caddesi+13%2C+Etiler%2C+Be%C5%9Fikta%C5%9F%2C+%C4%B0stanbul">Google Haritalar'da aç →</a></p>
       </div>
-      <div style="flex: 1 1 320px; padding-top: 32px;">
-        <p style="margin: 0 0 16px; font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;">Yetkili Bayi</p>
-        <h2 style="margin: 0 0 20px; font-size: 32px; line-height: 1.05; font-weight: 300;">Antalya — Kepez</h2>
-        <p style="margin: 0 0 8px; font-size: 18px; line-height: 1.6;">Düdenbaşı Mah. Gazi Bulvarı No: 421<br>Kepez / Antalya</p>
-        <p style="margin: 0 0 24px; font-size: 18px; line-height: 1.6;"><a class="ul" href="tel:+902423381055">0242 338 10 55</a></p>
-        <a class="ul" href="https://www.google.com/maps/search/?api=1&amp;query=D%C3%BCdenba%C5%9F%C4%B1+Gazi+Bulvar%C4%B1+No+421+Kepez+Antalya" style="font-size: 13px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;">Haritada aç →</a>
+      <div class="map"><iframe src="https://maps.google.com/maps?q=Ebulula+Mardin+Caddesi+13%2C+Etiler%2C+Be%C5%9Fikta%C5%9F%2C+%C4%B0stanbul&amp;z=15&amp;output=embed" title="İstanbul — Etiler konumu" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </article>
+    <article class="st">
+      <div>
+        <p class="k2">Yetkili Bayi</p>
+        <h2>Antalya — Kepez</h2>
+        <p>Düdenbaşı Mah. Gazi Bulvarı No: 421<br>Kepez / Antalya</p>
+        <p><a class="ul" href="tel:+902423381055">0242 338 10 55</a></p>
+        
+        <p class="lk"><a class="ul" href="https://www.google.com/maps/search/?api=1&amp;query=Gazi+Bulvar%C4%B1+421%2C+D%C3%BCdenba%C5%9F%C4%B1%2C+Kepez%2C+Antalya">Google Haritalar'da aç →</a></p>
       </div>
+      <div class="map"><iframe src="https://maps.google.com/maps?q=Gazi+Bulvar%C4%B1+421%2C+D%C3%BCdenba%C5%9F%C4%B1%2C+Kepez%2C+Antalya&amp;z=15&amp;output=embed" title="Antalya — Kepez konumu" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </article>
     </div>
     <p style="margin: 0 0 160px;"><a class="ul" href="#katalog" style="font-size: 13px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;">Kataloğu görüntüle →</a></p>
 </main>
