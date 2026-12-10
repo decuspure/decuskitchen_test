@@ -119,47 +119,41 @@ body{overflow-x:clip}
 </style>
 <style id="hdx">
 #hd,#hd.sc,#hd.sub{position:fixed!important;top:0;left:0;right:0;z-index:60!important;background:transparent!important;box-shadow:none!important;border:0!important;color:#fff;mix-blend-mode:difference}
-#hd a,#hd button{color:#fff}
+#hd a{color:#fff}
 body:has(#hd.sub){padding-top:88px}
-.hdi{max-width:1440px;margin:0 auto;padding:0 clamp(24px,5vw,96px);height:88px;display:flex;align-items:center;gap:40px;box-sizing:border-box}
+.hdi{max-width:1440px;margin:0 auto;padding:0 calc(clamp(24px,5vw,96px) + 56px) 0 clamp(24px,5vw,96px);height:88px;display:flex;align-items:center;gap:40px;box-sizing:border-box}
 .hdi .lg{display:block;line-height:0;margin-right:auto}
 .hdi .lg img{height:36px;width:auto;display:block}
 .hdi .dn{display:flex;gap:32px;font-size:15px;font-weight:400}
-.hdi{padding-right:calc(clamp(24px,5vw,96px) + 56px)}
-.hb{position:fixed;top:22px;right:clamp(14px,2vw,32px);z-index:100;appearance:none;background:none;border:0;padding:0;width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:6px;cursor:pointer;color:#fff;mix-blend-mode:difference}
-.hb span{display:block;height:1px;background:currentColor;width:24px;transform-origin:center;transition:width .45s cubic-bezier(.22,.7,.2,1),transform .55s cubic-bezier(.22,.7,.2,1),opacity .3s ease}
-.hb span:nth-child(2){width:17px}
-.hb:not(.x):hover span:nth-child(2),.hb:not(.x):focus-visible span:nth-child(2){width:24px}
-.hb:not(.x):hover span:nth-child(3),.hb:not(.x):focus-visible span:nth-child(3){width:12px}
-.hb.x span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-.hb.x span:nth-child(2){opacity:0;transform:translateX(8px);width:0}
-.hb.x span:nth-child(3){width:24px;transform:translateY(-7px) rotate(-45deg)}
-.pmx{position:fixed;inset:0;z-index:90;visibility:hidden;transition:visibility 0s .6s}
+/* 3 cizgi: esit cizgiler, acilinca orta kaybolur, ust-alt donerek capraz olur */
+.hb{position:fixed;top:22px;right:clamp(14px,2vw,32px);z-index:100;appearance:none;background:none;border:0;padding:0;width:44px;height:44px;cursor:pointer;color:#fff;mix-blend-mode:difference}
+.hb i,.hb i::before,.hb i::after{position:absolute;left:50%;width:22px;height:1.5px;margin-left:-11px;background:currentColor}
+.hb i{top:50%;margin-top:-.75px;transition:background-color .5s}
+.hb i::before,.hb i::after{content:"";left:0;margin-left:0;transition:top .5s cubic-bezier(.22,.7,.2,1),transform .5s cubic-bezier(.22,.7,.2,1)}
+.hb i::before{top:-7px}.hb i::after{top:7px}
+.hb.x i{background-color:transparent}
+.hb.x i::before{top:0;transform:rotate(45deg)}
+.hb.x i::after{top:0;transform:rotate(-45deg)}
+/* panel: header'in altindan, sag sutun */
+.pmx{position:fixed;inset:0;z-index:55;visibility:hidden;transition:visibility 0s .6s}
 .pmx.on{visibility:visible;transition-delay:0s}
-.pmx .scrim{position:absolute;inset:0;background:rgba(0,0,0,.28);opacity:0;transition:opacity .5s ease}
+.pmx .scrim{position:absolute;inset:0;background:rgba(0,0,0,.25);opacity:0;transition:opacity .5s ease}
 .pmx.on .scrim{opacity:1}
-.pmx .pnl{position:absolute;top:0;right:0;bottom:0;width:min(460px,100%);background:#fff;color:#000;transform:translateX(100%);transition:transform .6s cubic-bezier(.22,.7,.2,1);overflow-y:auto;box-sizing:border-box;padding:0 clamp(24px,4vw,56px) 48px;display:flex;flex-direction:column}
+.pmx .pnl{position:absolute;top:0;right:0;bottom:0;left:var(--pl,45%);background:#fff;color:#000;transform:translateX(100%);transition:transform .6s cubic-bezier(.22,.7,.2,1);overflow-y:auto;box-sizing:border-box;padding:88px calc(clamp(24px,5vw,96px) + 56px) 48px var(--pp,48px);display:flex;flex-direction:column}
 .pmx.on .pnl{transform:none}
-.pnl .ptop{height:88px;flex:none}
-.pnl .pgm{padding:28px 0;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.pnl .pgm a{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .6s cubic-bezier(.22,.7,.2,1),background-size .5s cubic-bezier(.22,.7,.2,1)}
-.pmx.on .pgm a{opacity:1;transform:none}
-.pmx.on .pgm a:nth-child(1){transition-delay:.15s}.pmx.on .pgm a:nth-child(2){transition-delay:.22s}.pmx.on .pgm a:nth-child(3){transition-delay:.29s}
+.pnl .pln{height:1px;background:#000;margin:0 0 26px;transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.22,.7,.2,1) .15s}
+.pmx.on .pln{transform:none}
+.pnl .pgm{display:flex;flex-wrap:wrap;gap:14px 32px;font-size:15px;font-weight:400}
+.pnl .pgm a,.pnl .pend{opacity:0;transform:translateY(-6px);transition:opacity .45s ease,transform .45s cubic-bezier(.22,.7,.2,1),background-size .5s cubic-bezier(.22,.7,.2,1)}
+.pmx.on .pgm a,.pmx.on .pend{opacity:1;transform:none}
+.pmx.on .pgm a:nth-of-type(1){transition-delay:.25s}.pmx.on .pgm a:nth-of-type(2){transition-delay:.3s}.pmx.on .pgm a:nth-of-type(3){transition-delay:.35s}.pmx.on .pgm a:nth-of-type(4){transition-delay:.4s}
 .pmx.on .pgm a:hover{opacity:.72;transition-delay:0s}
-.pnl .pend{margin-top:auto}
-.pnl .pg{padding:28px 0;display:flex;flex-direction:column;align-items:flex-start;gap:12px;opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .6s cubic-bezier(.22,.7,.2,1)}
-.pmx.on .pg{opacity:1;transform:none}
-.pmx.on .pg:nth-child(2){transition-delay:.12s}.pmx.on .pg:nth-child(3){transition-delay:.18s}.pmx.on .pg:nth-child(4){transition-delay:.24s}.pmx.on .pg:nth-child(5){transition-delay:.3s}.pmx.on .pg:nth-child(6){transition-delay:.36s}
-.pnl .pk{font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;margin:0 0 6px;opacity:.55}
-.pnl .pgm .pb{font-size:clamp(36px,4vw,48px)}
-.pnl .pb{font-size:30px;font-weight:200;letter-spacing:-.01em;line-height:1.15}
-.pnl .ps{font-size:16px;line-height:1.5}
-.pnl .pa{margin:0;font-size:15px;line-height:1.55;opacity:.72}
 .pnl .pmob{display:none}
-.pnl .lng{font-size:13px;font-weight:500;letter-spacing:.12em}
-.pnl .lng b{font-weight:500}.pnl .lng a{font-weight:400}
-@media (max-width:900px){.hdi .dn{display:none!important}.pnl .pmob{display:flex}}
-@media (prefers-reduced-motion:reduce){.pmx .pnl,.pnl .pg,.pnl .pgm a,.pmx .scrim,.hb span{transition:none}}
+.pnl .pend{margin-top:auto;display:flex;gap:32px;align-items:center;font-size:13px;font-weight:500;letter-spacing:.12em}
+.pmx.on .pend{transition-delay:.4s}
+.pnl .pend a{font-weight:400}
+@media (max-width:900px){.hdi .dn{display:none!important}.pmx .pnl{left:0;padding-left:clamp(24px,5vw,96px)}.pnl .pgm{flex-direction:column;align-items:flex-start;font-size:18px}.pnl .pmob{display:contents}.pnl .dup{display:none}}
+@media (prefers-reduced-motion:reduce){.pmx .pnl,.pnl .pgm a,.pnl .pend,.pnl .pln,.pmx .scrim,.hb i,.hb i::before,.hb i::after{transition:none}}
 </style>
 </head>
 <body>
@@ -176,14 +170,13 @@ body:has(#hd.sub){padding-top:88px}
     </nav>
   </div>
 </header>
-<button class="hb" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="pm"><span></span><span></span><span></span></button>
+<button class="hb" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="pm"><i></i></button>
 <div class="pmx" id="pm" aria-hidden="true">
   <div class="scrim" data-close></div>
   <div class="pnl" role="dialog" aria-modal="true" aria-label="Menü">
-    <div class="ptop"></div>
-    <div class="pg pmob"><a class="ul pb" href="decus.html">Decus</a><a class="ul pb" href="mutfaklar.html">Koleksiyon</a><a class="ul ps" href="mutfaklar.html">Mutfaklar</a><a class="ul ps" href="mutfak-elementleri.html">Mutfak elementleri</a><a class="ul ps" href="materyaller.html">Materyaller</a><a class="ul ps" href="sistemler.html">Sistemler</a><a class="ul pb" href="mekanlar.html">Mekânlar</a><a class="ul pb" href="magazalar.html">Mağazalar</a></div>
-    <nav class="pgm" aria-label="Menü"><a class="ul pb" href="gunluk.html">Günlük</a><a class="ul pb" href="magazalar.html">Mağazalarımız</a><a class="ul pb" href="iletisim.html">İletişim</a></nav>
-    <div class="pg pend"><p class="pk">Dil</p><span class="lng"><b>TR</b> / <a class="ul" href="#en">EN</a></span></div>
+    <div class="pln"></div>
+    <nav class="pgm" aria-label="Menü"><span class="pmob"><a class="ul" href="decus.html">Decus</a><a class="ul" href="mutfaklar.html">Koleksiyon</a><a class="ul" href="mekanlar.html">Mekânlar</a><a class="ul" href="magazalar.html">Mağazalar</a></span><a class="ul" href="gunluk.html">Günlük</a><a class="ul dup" href="magazalar.html">Mağazalarımız</a><a class="ul" href="iletisim.html">İletişim</a></nav>
+    <div class="pend"><a class="ul" href="https://www.instagram.com/decuskitchen_tr/" target="_blank" rel="noopener">Instagram</a><span><b style="font-weight:500">TR</b> / <a class="ul" href="#en">EN</a></span></div>
   </div>
 </div>
 <main class="wrap">
@@ -265,11 +258,12 @@ addEventListener('hashchange',show);show();
 }
 </script>
 <script id="hdxjs">
-(function(){const m=document.getElementById('pm'),b=document.querySelector('.hb');if(!m||!b)return;
-function op(){m.classList.add('on');b.classList.add('x');m.setAttribute('aria-hidden','false');b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Menüyü kapat');document.documentElement.style.overflow='hidden'}
+(function(){const m=document.getElementById('pm'),b=document.querySelector('.hb'),n=document.querySelector('.hdi .dn');if(!m||!b)return;
+function place(){if(!n||getComputedStyle(n).display==='none'){m.style.removeProperty('--pl');m.style.removeProperty('--pp');return}const l=n.getBoundingClientRect().left,g=48;m.style.setProperty('--pl',Math.max(0,l-g)+'px');m.style.setProperty('--pp',g+'px')}
+function op(){place();m.classList.add('on');b.classList.add('x');m.setAttribute('aria-hidden','false');b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Menüyü kapat');document.documentElement.style.overflow='hidden'}
 function cl(){m.classList.remove('on');b.classList.remove('x');m.setAttribute('aria-hidden','true');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Menüyü aç');document.documentElement.style.overflow=''}
 b.addEventListener('click',()=>m.classList.contains('on')?cl():op());m.querySelectorAll('[data-close]').forEach(e=>e.addEventListener('click',cl));
-m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(a.getAttribute('href').startsWith('#'))cl()}));
+addEventListener('resize',()=>{if(m.classList.contains('on'))place()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))cl()});})();
 </script>
 </body>
