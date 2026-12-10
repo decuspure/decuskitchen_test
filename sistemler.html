@@ -173,6 +173,26 @@ body:has(#hd.sub){padding-top:88px}
 @media (max-width:900px){.hdi .dn{display:none!important}.pmx .pnl{left:0;padding-left:clamp(24px,5vw,96px)}.pnl .pgm{flex-direction:column;align-items:flex-start;font-size:18px}.pnl .pmob{display:contents}.pnl .dup{display:none}}
 @media (prefers-reduced-motion:reduce){.pmx .pnl,.pnl .pgm a,.pnl .pend,.pnl .pln,.pmx .scrim,.hb i,.hb i::before,.hb i::after{transition:none}}
 </style>
+<style id="mot">
+/* Hareket katmani: hicbir sey tak diye acilip kapanmasin */
+:root{--ez:cubic-bezier(.22,.7,.2,1)}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+:is(body>*:not(#hd):not(.hb):not(.pmx):not(script):not(style):not(dialog):not(:has(#hd)),body>:has(#hd)>*:not(#hd):not(.hb):not(.pmx):not(script):not(style):not(dialog)){animation:pgIn .8s var(--ez) both}
+html.leaving :is(body>*:not(#hd):not(.hb):not(.pmx):not(script):not(style):not(dialog):not(:has(#hd)),body>:has(#hd)>*:not(#hd):not(.hb):not(.pmx):not(script):not(style):not(dialog)){opacity:0!important;transform:translateY(-6px);transition:opacity .35s ease,transform .35s ease}
+html.swap main{opacity:0;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform 1s var(--ez)}
+.rv.in{opacity:1;transform:none}
+a,button{transition:opacity .35s ease,color .35s ease,background-color .35s ease,border-color .35s ease}
+dialog[open]{animation:dlgIn .5s var(--ez) both}
+dialog[open]::backdrop{animation:bdIn .5s ease both}
+dialog.closing{animation:dlgOut .38s ease both}
+dialog.closing::backdrop{animation:bdOut .38s ease both}
+@keyframes dlgIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@keyframes dlgOut{from{opacity:1;transform:none}to{opacity:0;transform:scale(.97)}}
+@keyframes bdIn{from{opacity:0}to{opacity:1}}
+@keyframes bdOut{from{opacity:1}to{opacity:0}}
+@media (prefers-reduced-motion:reduce){:is(body>*:not(#hd):not(.hb):not(.pmx):not(script):not(style):not(dialog):not(:has(#hd)),body>:has(#hd)>*:not(#hd):not(.hb):not(.pmx):not(script):not(style):not(dialog)){animation:none!important}.rv{opacity:1;transform:none;transition:none}dialog[open],dialog.closing,dialog::backdrop{animation:none!important}html.leaving :is(body>*:not(#hd):not(.hb):not(.pmx):not(script):not(style):not(dialog):not(:has(#hd)),body>:has(#hd)>*:not(#hd):not(.hb):not(.pmx):not(script):not(style):not(dialog)),html.swap main{opacity:1!important;transform:none!important}}
+</style>
 </head>
 <body>
 <div style="position: relative; font-family: 'Commissioner', system-ui, sans-serif; font-variation-settings: 'FLAR' 100; font-weight: 300; color: #000; background: #fff; width: 100%;">
@@ -243,6 +263,25 @@ b.addEventListener('click',()=>m.classList.contains('on')?cl():op());m.querySele
 const stop=e=>{if(!m.classList.contains('on'))return;const p=m.querySelector('.pnl');if(p.contains(e.target)&&p.scrollHeight>p.clientHeight)return;e.preventDefault()};m.addEventListener('wheel',stop,{passive:false});m.addEventListener('touchmove',stop,{passive:false});
 addEventListener('resize',()=>{if(m.classList.contains('on'))place()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))cl()});})();
+</script>
+<script id="motjs">
+(function(){const R=matchMedia('(prefers-reduced-motion:reduce)').matches;const H=document.documentElement;
+/* sayfa gecisi: ic linklerde yumusak cikis */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;
+ const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;if(u.pathname===location.pathname)return;
+ e.preventDefault();if(R){location.href=u.href;return}H.classList.add('leaving');setTimeout(()=>{location.href=u.href},360)});
+addEventListener('pageshow',e=>{H.classList.remove('leaving')});
+/* liste <-> detay gecisi */
+window.MOT={swap(fn){if(R){fn();return}H.classList.add('swap');setTimeout(()=>{fn();H.style.scrollBehavior='auto';scrollTo(0,0);H.style.scrollBehavior='';reg();requestAnimationFrame(()=>requestAnimationFrame(()=>H.classList.remove('swap')))},300)},
+ closeDlg(d){if(R||!d.open){d.close();return}d.classList.add('closing');setTimeout(()=>{d.classList.remove('closing');d.close()},370)}};
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('cancel',e=>{e.preventDefault();MOT.closeDlg(d)}));
+/* kaydirinca belirme */
+if(R||!('IntersectionObserver' in window))return;
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+const Q=':is(main,section:not(#top),.wrap) :is(h1,h2,h3,p,img,figure,article,li,.ul,iframe)';
+function reg(){document.querySelectorAll(Q).forEach(el=>{if(el.classList.contains('rv')||el.closest('.rv,#top,dialog,.pmx,#hd,footer,[hidden]'))return;if(el.parentElement.closest('.rv'))return;el.classList.add('rv');io.observe(el)})}
+reg();let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(reg,30)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+})();
 </script>
 </body>
 </html>
