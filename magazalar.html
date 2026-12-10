@@ -126,6 +126,7 @@ body{overflow-x:clip}
 #hd.sub{position:sticky!important;background:#fff!important;border-bottom:0!important;box-shadow:0 1px 0 rgba(0,0,0,.12)}
 </style>
 <style id="hdx">
+html{scrollbar-gutter:stable}
 #hd,#hd.sc,#hd.sub{position:fixed!important;top:0;left:0;right:0;z-index:60!important;background:transparent!important;box-shadow:none!important;border:0!important;color:#fff;mix-blend-mode:difference}
 #hd a{color:#fff}
 body:has(#hd.sub){padding-top:88px}
@@ -257,8 +258,8 @@ body:has(#hd.sub){padding-top:88px}
 <script id="hdxjs">
 (function(){const m=document.getElementById('pm'),b=document.querySelector('.hb'),n=document.querySelector('.hdi .dn');if(!m||!b)return;
 function place(){if(!n||getComputedStyle(n).display==='none'){m.style.removeProperty('--pl');m.style.removeProperty('--pp');return}const l=n.getBoundingClientRect().left,g=48;m.style.setProperty('--pl',Math.max(0,l-g)+'px');m.style.setProperty('--pp',g+'px')}
-function op(){place();m.classList.add('on');b.classList.add('x');m.setAttribute('aria-hidden','false');b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Menüyü kapat');document.documentElement.style.overflow='hidden'}
-function cl(){m.classList.remove('on');b.classList.remove('x');m.setAttribute('aria-hidden','true');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Menüyü aç');document.documentElement.style.overflow=''}
+function op(){place();m.classList.add('on');b.classList.add('x');m.setAttribute('aria-hidden','false');b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Menüyü kapat');const w=innerWidth-document.documentElement.clientWidth;document.documentElement.style.overflow='hidden';const w2=innerWidth-document.documentElement.clientWidth;if(w>w2){document.documentElement.style.paddingRight=(w-w2)+'px';document.querySelectorAll('#hd,.hb').forEach(e=>e.style.marginRight=(w-w2)+'px')}}
+function cl(){m.classList.remove('on');b.classList.remove('x');m.setAttribute('aria-hidden','true');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Menüyü aç');document.documentElement.style.overflow='';document.documentElement.style.paddingRight='';document.querySelectorAll('#hd,.hb').forEach(e=>e.style.marginRight='')}
 b.addEventListener('click',()=>m.classList.contains('on')?cl():op());m.querySelectorAll('[data-close]').forEach(e=>e.addEventListener('click',cl));
 addEventListener('resize',()=>{if(m.classList.contains('on'))place()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))cl()});})();
