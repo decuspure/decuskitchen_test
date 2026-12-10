@@ -132,23 +132,33 @@ body:has(#hd.sub){padding-top:88px}
 .hdi .lg{display:block;line-height:0;margin-right:auto}
 .hdi .lg img{height:36px;width:auto;display:block}
 .hdi .dn{display:flex;gap:32px;font-size:15px;font-weight:400}
-.hb{appearance:none;background:none;border:0;padding:0;width:44px;height:44px;margin-right:-11px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:6px;cursor:pointer}
-.hb span{display:block;height:1px;background:currentColor;width:22px;transition:width .45s cubic-bezier(.22,.7,.2,1)}
-.hb span:nth-child(2){width:16px}
-.hb:hover span:nth-child(2),.hb:focus-visible span:nth-child(2){width:22px}
-.hb:hover span:nth-child(3),.hb:focus-visible span:nth-child(3){width:12px}
+.hdi{padding-right:calc(clamp(24px,5vw,96px) + 56px)}
+.hb{position:fixed;top:22px;right:clamp(14px,2vw,32px);z-index:100;appearance:none;background:none;border:0;padding:0;width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:6px;cursor:pointer;color:#fff;mix-blend-mode:difference}
+.hb span{display:block;height:1px;background:currentColor;width:24px;transform-origin:center;transition:width .45s cubic-bezier(.22,.7,.2,1),transform .55s cubic-bezier(.22,.7,.2,1),opacity .3s ease}
+.hb span:nth-child(2){width:17px}
+.hb:not(.x):hover span:nth-child(2),.hb:not(.x):focus-visible span:nth-child(2){width:24px}
+.hb:not(.x):hover span:nth-child(3),.hb:not(.x):focus-visible span:nth-child(3){width:12px}
+.hb.x span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hb.x span:nth-child(2){opacity:0;transform:translateX(8px);width:0}
+.hb.x span:nth-child(3){width:24px;transform:translateY(-7px) rotate(-45deg)}
 .pmx{position:fixed;inset:0;z-index:90;visibility:hidden;transition:visibility 0s .6s}
 .pmx.on{visibility:visible;transition-delay:0s}
 .pmx .scrim{position:absolute;inset:0;background:rgba(0,0,0,.28);opacity:0;transition:opacity .5s ease}
 .pmx.on .scrim{opacity:1}
 .pmx .pnl{position:absolute;top:0;right:0;bottom:0;width:min(460px,100%);background:#fff;color:#000;transform:translateX(100%);transition:transform .6s cubic-bezier(.22,.7,.2,1);overflow-y:auto;box-sizing:border-box;padding:0 clamp(24px,4vw,56px) 48px;display:flex;flex-direction:column}
 .pmx.on .pnl{transform:none}
-.pnl .ptop{height:88px;display:flex;align-items:center;justify-content:flex-end;flex:none}
-.pnl .pcl{appearance:none;background:none;border:0;padding:10px 0;font:inherit;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;color:#000}
+.pnl .ptop{height:88px;flex:none}
+.pnl .pgm{padding:28px 0;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.pnl .pgm a{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .6s cubic-bezier(.22,.7,.2,1),background-size .5s cubic-bezier(.22,.7,.2,1)}
+.pmx.on .pgm a{opacity:1;transform:none}
+.pmx.on .pgm a:nth-child(1){transition-delay:.15s}.pmx.on .pgm a:nth-child(2){transition-delay:.22s}.pmx.on .pgm a:nth-child(3){transition-delay:.29s}
+.pmx.on .pgm a:hover{opacity:.72;transition-delay:0s}
+.pnl .pend{margin-top:auto}
 .pnl .pg{padding:28px 0;display:flex;flex-direction:column;align-items:flex-start;gap:12px;opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .6s cubic-bezier(.22,.7,.2,1)}
 .pmx.on .pg{opacity:1;transform:none}
 .pmx.on .pg:nth-child(2){transition-delay:.12s}.pmx.on .pg:nth-child(3){transition-delay:.18s}.pmx.on .pg:nth-child(4){transition-delay:.24s}.pmx.on .pg:nth-child(5){transition-delay:.3s}.pmx.on .pg:nth-child(6){transition-delay:.36s}
 .pnl .pk{font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;margin:0 0 6px;opacity:.55}
+.pnl .pgm .pb{font-size:clamp(36px,4vw,48px)}
 .pnl .pb{font-size:30px;font-weight:200;letter-spacing:-.01em;line-height:1.15}
 .pnl .ps{font-size:16px;line-height:1.5}
 .pnl .pa{margin:0;font-size:15px;line-height:1.55;opacity:.72}
@@ -156,7 +166,7 @@ body:has(#hd.sub){padding-top:88px}
 .pnl .lng{font-size:13px;font-weight:500;letter-spacing:.12em}
 .pnl .lng b{font-weight:500}.pnl .lng a{font-weight:400}
 @media (max-width:900px){.hdi .dn{display:none!important}.pnl .pmob{display:flex}}
-@media (prefers-reduced-motion:reduce){.pmx .pnl,.pnl .pg,.pmx .scrim,.hb span{transition:none}}
+@media (prefers-reduced-motion:reduce){.pmx .pnl,.pnl .pg,.pnl .pgm a,.pmx .scrim,.hb span{transition:none}}
 </style>
 </head>
 <body>
@@ -171,18 +181,16 @@ body:has(#hd.sub){padding-top:88px}
       <a class="ul" href="mekanlar.html">Mekânlar</a>
       <a class="ul" href="magazalar.html">Mağazalar</a>
     </nav>
-    <button class="hb" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="pm"><span></span><span></span><span></span></button>
   </div>
 </header>
+<button class="hb" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="pm"><span></span><span></span><span></span></button>
 <div class="pmx" id="pm" aria-hidden="true">
   <div class="scrim" data-close></div>
   <div class="pnl" role="dialog" aria-modal="true" aria-label="Menü">
-    <div class="ptop"><button class="pcl" type="button" data-close>Kapat ✕</button></div>
+    <div class="ptop"></div>
     <div class="pg pmob"><a class="ul pb" href="decus.html">Decus</a><a class="ul pb" href="mutfaklar.html">Koleksiyon</a><a class="ul ps" href="mutfaklar.html">Mutfaklar</a><a class="ul ps" href="mutfak-elementleri.html">Mutfak elementleri</a><a class="ul ps" href="materyaller.html">Materyaller</a><a class="ul ps" href="sistemler.html">Sistemler</a><a class="ul pb" href="mekanlar.html">Mekânlar</a><a class="ul pb" href="magazalar.html">Mağazalar</a></div>
-    <div class="pg"><a class="ul pb" href="gunluk.html">Günlük</a><p class="pa">Fuarlar, etkinlikler ve yenilikler.</p></div>
-    <div class="pg"><p class="pk">Mağazalarımız</p><a class="ul ps" href="magazalar.html">İstanbul — Etiler Flagship</a><p class="pa">Ebulula Mardin Cad. No: 13–15, Etiler</p><a class="ul ps" href="magazalar.html">Antalya — Kepez Yetkili Bayi</a><p class="pa">Gazi Bulvarı No: 421, Kepez</p></div>
-    <div class="pg"><p class="pk">İletişim</p><a class="ul ps" href="mailto:mutfak@decus.com.tr">mutfak@decus.com.tr</a><a class="ul ps" href="tel:+902123252000">0212 325 20 00</a><a class="ul ps" href="https://www.instagram.com/decuskitchen_tr/" target="_blank" rel="noopener">Instagram</a></div>
-    <div class="pg"><p class="pk">Dil</p><span class="lng"><b>TR</b> / <a class="ul" href="#en">EN</a></span></div>
+    <nav class="pgm" aria-label="Menü"><a class="ul pb" href="gunluk.html">Günlük</a><a class="ul pb" href="magazalar.html">Mağazalarımız</a><a class="ul pb" href="iletisim.html">İletişim</a></nav>
+    <div class="pg pend"><p class="pk">Dil</p><span class="lng"><b>TR</b> / <a class="ul" href="#en">EN</a></span></div>
   </div>
 </div>
 <main class="wrap">
@@ -223,10 +231,10 @@ body:has(#hd.sub){padding-top:88px}
 </footer>
 </div>
 <script id="hdxjs">
-(function(){const m=document.getElementById('pm'),b=document.querySelector('.hb');if(!m||!b)return;let last;
-function op(){last=document.activeElement;m.classList.add('on');m.setAttribute('aria-hidden','false');b.setAttribute('aria-expanded','true');document.documentElement.style.overflow='hidden';setTimeout(()=>m.querySelector('.pcl').focus(),50)}
-function cl(){m.classList.remove('on');m.setAttribute('aria-hidden','true');b.setAttribute('aria-expanded','false');document.documentElement.style.overflow='';if(last)last.focus()}
-b.addEventListener('click',op);m.querySelectorAll('[data-close]').forEach(e=>e.addEventListener('click',cl));
+(function(){const m=document.getElementById('pm'),b=document.querySelector('.hb');if(!m||!b)return;
+function op(){m.classList.add('on');b.classList.add('x');m.setAttribute('aria-hidden','false');b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Menüyü kapat');document.documentElement.style.overflow='hidden'}
+function cl(){m.classList.remove('on');b.classList.remove('x');m.setAttribute('aria-hidden','true');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Menüyü aç');document.documentElement.style.overflow=''}
+b.addEventListener('click',()=>m.classList.contains('on')?cl():op());m.querySelectorAll('[data-close]').forEach(e=>e.addEventListener('click',cl));
 m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(a.getAttribute('href').startsWith('#'))cl()}));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))cl()});})();
 </script>
