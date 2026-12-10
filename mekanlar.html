@@ -174,15 +174,15 @@ body{overflow-x:clip}
 <dialog id="lb" aria-label="Fotoğraf"><button type="button" id="lbx">Kapat</button><img id="lbi" alt=""></dialog>
 <script>
 {
-const B=id=>'/_blob/'+id;
+const B=p=>p;
 const P=[
- {id:'proje-1',img:['7b43867662154aa062af48bb15cef86f'],pos:'40% center',alt:'Ceviz boy dolaplar, siyah mermer ada ve ışıklı ahşap merdivenli yaşam alanı',model:'',mekan:'Mutfak ve yaşam alanı'},
- {id:'proje-2',img:['c0edbeb6c7cc9861c9c9c6e79a018f81'],pos:'center 60%',alt:'Ceviz dolaplar ve traverten adalı mutfak',model:'Rimini',mekan:'Mutfak'},
- {id:'proje-3',img:['cc301d78a523fd9cac6956c34ec4bb8a'],pos:'center 45%',alt:'Koyu ahşap kaplı duvar, açık renk boy dolaplar ve yemek alanı',model:'',mekan:'Mutfak ve yemek alanı'},
- {id:'proje-4',img:['0efe85204c1166ae9fedbac530535015'],pos:'60% center',alt:'Ahşap kapaklı ada mutfak, pencereden bahçe ve taş duvar',model:'',mekan:'Mutfak'},
- {id:'proje-5',img:['7417963def8294fea4bf698c9c07f06c'],pos:'center',alt:'Mekân projesi, mutfak ve yaşam alanı',model:'',mekan:'Mutfak'},
- {id:'proje-6',img:['6e87b59db55c685a74c3805cf7e6b003'],pos:'center',alt:'Mekân projesi, mutfak detayı',model:'',mekan:'Mutfak'},
- {id:'proje-7',img:['c6d11a43a598e322ced6e2d0f7c822f4'],pos:'center',alt:'Mekân projesi, akşam ışığında mutfak',model:'',mekan:'Mutfak'}
+ {id:'proje-1',img:['img/giris-h1.jpg'],pos:'40% center',alt:'Ceviz boy dolaplar, siyah mermer ada ve ışıklı ahşap merdivenli yaşam alanı',model:'',mekan:'Mutfak ve yaşam alanı'},
+ {id:'proje-2',img:['img/rimini-final.jpg'],pos:'center 60%',alt:'Ceviz dolaplar ve traverten adalı mutfak',model:'Rimini',mekan:'Mutfak'},
+ {id:'proje-3',img:['img/giris-h2.jpg'],pos:'center 45%',alt:'Koyu ahşap kaplı duvar, açık renk boy dolaplar ve yemek alanı',model:'',mekan:'Mutfak ve yemek alanı'},
+ {id:'proje-4',img:['img/hero-giris.jpg'],pos:'60% center',alt:'Ahşap kapaklı ada mutfak, pencereden bahçe ve taş duvar',model:'',mekan:'Mutfak'},
+ {id:'proje-5',img:['img/mekan-3.jpg'],pos:'center',alt:'Mekân projesi, mutfak ve yaşam alanı',model:'',mekan:'Mutfak'},
+ {id:'proje-6',img:['img/mekan-1.jpg'],pos:'center',alt:'Mekân projesi, mutfak detayı',model:'',mekan:'Mutfak'},
+ {id:'proje-7',img:['img/mekan-2.jpg'],pos:'center',alt:'Mekân projesi, akşam ışığında mutfak',model:'',mekan:'Mutfak'}
 ];
 P.forEach((p,i)=>{p.no=String(i+1).padStart(2,'0');p.konum=p.konum||'Konum';p.yil=p.yil||'Yıl'});
 const L=document.getElementById('liste'),D=document.getElementById('detay'),H=document.getElementById('liste-baslik');
