@@ -67,13 +67,16 @@ img{max-width:100%}
 .mnav button:hover{opacity:.5}.mnav button:disabled{opacity:.2;cursor:default}
 .mnav button:focus-visible{outline:1px solid #000;outline-offset:2px}
 @media(max-width:600px){.msl .mc{flex-basis:82%}}
+#hd{position:fixed!important;top:0;left:0;right:0;z-index:60!important;transition:background-color .35s ease,box-shadow .35s ease}
+#hd.sc{background:#fff!important;box-shadow:0 1px 0 rgba(0,0,0,.12)}
+#hd.sub{position:sticky!important;background:#fff!important;border-bottom:0!important;box-shadow:0 1px 0 rgba(0,0,0,.12)}
 </style>
 </head>
 <body>
 <div style="position: relative; font-family: 'Commissioner', system-ui, sans-serif; font-variation-settings: 'FLAR' 100; font-weight: 300; color: #000; background: #fff; width: 100%;">
 
 <!-- HEADER -->
-<header style="position: absolute; top: 0; left: 0; right: 0; z-index: 5; background: transparent;">
+<header id="hd" style="position: absolute; top: 0; left: 0; right: 0; z-index: 5; background: transparent;">
   <div style="max-width: 1440px; margin: 0 auto; padding: 0 clamp(24px, 5vw, 96px); height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;">
     <a href="#top" aria-label="DECUS Kitchen ana sayfa" style="display: block; line-height: 0;"><img src="img/decus-kitchen-logo.svg" alt="DECUS Kitchen" style="height: 36px; width: auto; display: block;"></a>
     <details class="mm"><summary aria-label="Menü">Menü</summary><nav class="mmn" aria-label="Mobil menü"><a href="decus.html">Decus</a><span class="mh">Koleksiyon</span><a class="ms" href="mutfaklar.html">Mutfaklar</a><a class="ms" href="mutfak-elementleri.html">Mutfak elementleri</a><a class="ms" href="materyaller.html">Materyaller</a><a class="ms" href="sistemler.html">Sistemler</a><a href="mekanlar.html">Mekânlar</a><a href="magazalar.html">Mağazalar</a></nav></details>
@@ -209,6 +212,9 @@ go(0);restart()}}
 const st=()=>s.children[0].getBoundingClientRect().width+parseFloat(getComputedStyle(s).columnGap||0);
 p.onclick=()=>s.scrollBy({left:-st(),behavior:'smooth'});n.onclick=()=>s.scrollBy({left:st(),behavior:'smooth'});
 const u=()=>{p.disabled=s.scrollLeft<4;n.disabled=s.scrollLeft+s.clientWidth>=s.scrollWidth-4};s.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()}}
+</script>
+<script>
+{const h=document.getElementById('hd');if(h&&!h.classList.contains('sub')){const f=()=>h.classList.toggle('sc',scrollY>40);addEventListener('scroll',f,{passive:true});f()}}
 </script>
 </body>
 </html>
