@@ -166,6 +166,12 @@ html.menu-on .hdi .dn,html.nav-off .hdi .dn{opacity:0;visibility:hidden;pointer-
 .pnl .pend{margin-top:auto;display:flex;justify-content:space-between;gap:32px;align-items:center;font-size:13px;font-weight:500;letter-spacing:.12em}
 .pmx.on .pend{transition-delay:.75s}
 .pnl .pend a{font-weight:400}
+.pnl .pr{display:flex;gap:28px;align-items:center}
+.thm{appearance:none;background:none;border:0;padding:6px 0;font:inherit;font-size:13px;letter-spacing:.12em;color:inherit;cursor:pointer}
+.thm span{font-weight:400;opacity:.6;transition:opacity .35s}
+.thm .t-l,html.dk .thm .t-d{font-weight:500;opacity:1}
+html.dk .thm .t-l{font-weight:400;opacity:.6}
+.thm:hover span{opacity:1}
 .pnl .soc{display:flex;gap:22px;align-items:center}
 .pnl .soc a{display:block;line-height:0;color:#000;transition:opacity .35s ease,transform .35s cubic-bezier(.22,.7,.2,1)}
 .pnl .soc a:hover{opacity:.6;transform:translateY(-2px)}
@@ -209,8 +215,20 @@ dialog.closing::backdrop{animation:bdOut .38s ease both}
 @keyframes dlgOut{from{opacity:1;transform:none}to{opacity:0;transform:scale(.97)}}
 @keyframes bdIn{from{opacity:0}to{opacity:1}}
 @keyframes bdOut{from{opacity:1}to{opacity:0}}
+/* koyu mod */
+html.dk body,html.dk body>:has(#hd){background:#000!important}
+html.dk :is(body>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(.cur):not(script):not(style):not(dialog):not(:has(#hd)),body>:has(#hd)>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(.cur):not(script):not(style):not(dialog)):not(#top):not(.inv):not(footer){filter:invert(1) hue-rotate(180deg)}
+html.dk :is(body>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(.cur):not(script):not(style):not(dialog):not(:has(#hd)),body>:has(#hd)>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(.cur):not(script):not(style):not(dialog)):not(#top):not(.inv):not(footer) :is(img,video,iframe,picture,canvas){filter:invert(1) hue-rotate(180deg)}
+html.thx :is(body>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(.cur):not(script):not(style):not(dialog):not(:has(#hd)),body>:has(#hd)>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(.cur):not(script):not(style):not(dialog)):not(#top):not(.inv):not(footer),html.thx body,html.thx .hbg,html.thx .pbg{transition:filter .6s ease,background-color .6s ease}
+html.dk .hbg{background:rgba(10,10,10,.7)}
+html.dk .pmx .pbg{background:rgba(10,10,10,.55)}
+html.dk .pnl,html.dk .pnl a,html.dk .pnl .soc a,html.dk .thm{color:#f2f2f2}
+html.dk .pnl .pln{background:#f2f2f2}
+html.dk .ldr{background:#000}
+html.dk .ldr img{filter:invert(1)}
+html.dk .ldr i{background:#fff}
 </style>
-<script id="motpre">(function(){var H=document.documentElement;try{if(sessionStorage.getItem('dc-pt')==='1')H.className+=' pt-in';else H.className+=' ld'}catch(e){}setTimeout(function(){H.classList.remove('pt-in','ld')},3500)})();</script>
+<script id="motpre">(function(){var H=document.documentElement;try{if(localStorage.getItem('dc-theme')==='dark')H.className+=' dk'}catch(e){}try{if(sessionStorage.getItem('dc-pt')==='1')H.className+=' pt-in';else H.className+=' ld'}catch(e){}setTimeout(function(){H.classList.remove('pt-in','ld')},3500)})();</script>
 </head>
 <body>
 <div class="ldr" aria-hidden="true"><img src="img/decus-logo.svg" alt=""><i></i></div>
@@ -236,7 +254,7 @@ dialog.closing::backdrop{animation:bdOut .38s ease both}
   <div class="pnl" role="dialog" aria-modal="true" aria-label="Menü">
     <div class="pln"></div>
     <nav class="pgm" aria-label="Menü"><a class="ul" href="decus.html">Decus</a><a class="ul" href="mutfaklar.html">Koleksiyon</a><a class="ul" href="mekanlar.html">Mekânlar</a><a class="ul" href="magazalar.html">Mağazalar</a><a class="ul" href="gunluk.html">Günlük</a><a class="ul" href="iletisim.html">İletişim</a></nav>
-    <div class="pend"><span class="soc"><a href="#facebook" data-sosyal="facebook" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5H16l.4-3H13.5V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg></a><a href="https://www.instagram.com/decuskitchen_tr/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a><a href="#youtube" data-sosyal="youtube" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></a></span><span><b style="font-weight:500">TR</b> / <a class="ul" href="#en">EN</a></span></div>
+    <div class="pend"><span class="soc"><a href="#facebook" data-sosyal="facebook" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5H16l.4-3H13.5V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg></a><a href="https://www.instagram.com/decuskitchen_tr/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a><a href="#youtube" data-sosyal="youtube" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></a></span><span class="pr"><button class="thm" type="button" aria-label="Koyu mod" aria-pressed="false"><span class="t-l">Açık</span> / <span class="t-d">Koyu</span></button><span><b style="font-weight:500">TR</b> / <a class="ul" href="#en">EN</a></span></span></div>
   </div>
 </div>
 <main class="wrap">
@@ -285,6 +303,7 @@ function cl(){document.documentElement.classList.remove('menu-on');m.classList.r
 b.addEventListener('click',()=>m.classList.contains('on')?cl():op());m.querySelectorAll('[data-close]').forEach(e=>e.addEventListener('click',cl));
 const stop=e=>{if(!m.classList.contains('on'))return;const p=m.querySelector('.pnl');if(p.contains(e.target)&&p.scrollHeight>p.clientHeight)return;e.preventDefault()};m.addEventListener('wheel',stop,{passive:false});m.addEventListener('touchmove',stop,{passive:false});
 addEventListener('resize',()=>{if(m.classList.contains('on'))place()});
+const th=m.querySelector('.thm');if(th){const H=document.documentElement;const sync=()=>th.setAttribute('aria-pressed',H.classList.contains('dk')?'true':'false');sync();th.addEventListener('click',()=>{H.classList.add('thx');H.classList.toggle('dk');try{localStorage.setItem('dc-theme',H.classList.contains('dk')?'dark':'light')}catch(_){}sync();setTimeout(()=>H.classList.remove('thx'),700)})}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))cl()});})();
 </script>
 <script id="motjs">
