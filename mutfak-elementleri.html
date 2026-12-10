@@ -143,29 +143,31 @@ body:has(#hd.sub){padding-top:88px}
 .hb.x i::before{top:0;transform:rotate(45deg)}
 .hb.x i::after{top:0;transform:rotate(-45deg)}
 /* panel: header'in altindan, sag sutun */
-.pmx{position:fixed;inset:0;z-index:55;visibility:hidden;transition:visibility 0s .6s}
+.pmx{position:fixed;inset:0;z-index:55;visibility:hidden;transition:visibility 0s .95s}
 .pmx.on{visibility:visible;transition-delay:0s}
 .pmx .scrim{position:absolute;inset:0;background:transparent}
 .pmx.on .scrim{opacity:1}
-.pmx .pnl{overscroll-behavior:contain;position:absolute;top:0;right:0;bottom:0;left:var(--pl,45%);background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(22px) saturate(1.1);backdrop-filter:blur(22px) saturate(1.1);color:#000;transform:translateX(100%);transition:transform .6s cubic-bezier(.22,.7,.2,1);overflow-y:auto;box-sizing:border-box;padding:88px calc(clamp(24px,5vw,96px) + 56px) 48px var(--pp,48px);display:flex;flex-direction:column}
-.pmx.on .pnl{transform:none}
-.pnl .pln{height:1px;background:#000;margin:0 0 26px;transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.22,.7,.2,1) .15s}
+.pmx .pnl{overscroll-behavior:contain;position:absolute;top:0;right:0;bottom:0;left:var(--pl,45%);background:transparent;color:#000;overflow-y:auto;box-sizing:border-box;padding:88px calc(clamp(24px,5vw,96px) + 56px) 48px var(--pp,48px);display:flex;flex-direction:column}
+.pmx .pbg{position:absolute;top:0;right:0;bottom:0;left:var(--pl,45%);background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(22px) saturate(1.1);backdrop-filter:blur(22px) saturate(1.1);clip-path:inset(0 0 0 100%);transition:clip-path .85s cubic-bezier(.65,0,.25,1) .1s;will-change:clip-path}
+.pmx.on .pbg{clip-path:inset(0 0 0 0);transition-delay:0s}
+.pnl .pln{height:1px;background:#000;margin:0 0 26px;transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.22,.7,.2,1)}
+.pmx.on .pln{transition-delay:.35s}
 .pmx.on .pln{transform:none}
 .pnl .pgm{display:flex;flex-wrap:wrap;gap:14px 32px;font-size:15px;font-weight:400}
 .pnl .pgm a,.pnl .pend{opacity:0;transform:translateY(-6px);transition:opacity .45s ease,transform .45s cubic-bezier(.22,.7,.2,1),background-size .5s cubic-bezier(.22,.7,.2,1)}
 .pmx.on .pgm a,.pmx.on .pend{opacity:1;transform:none}
-.pmx.on .pgm a:nth-of-type(1){transition-delay:.25s}.pmx.on .pgm a:nth-of-type(2){transition-delay:.3s}.pmx.on .pgm a:nth-of-type(3){transition-delay:.35s}.pmx.on .pgm a:nth-of-type(4){transition-delay:.4s}
+.pmx.on .pgm a:nth-of-type(1){transition-delay:.45s}.pmx.on .pgm a:nth-of-type(2){transition-delay:.5s}.pmx.on .pgm a:nth-of-type(3){transition-delay:.55s}.pmx.on .pgm a:nth-of-type(4){transition-delay:.6s}
 .pmx.on .pgm a:hover{opacity:.72;transition-delay:0s}
 .pnl .pmob{display:none}
 .pnl .pend{margin-top:auto;display:flex;justify-content:space-between;gap:32px;align-items:center;font-size:13px;font-weight:500;letter-spacing:.12em}
-.pmx.on .pend{transition-delay:.4s}
+.pmx.on .pend{transition-delay:.6s}
 .pnl .pend a{font-weight:400}
 .pnl .soc{display:flex;gap:22px;align-items:center}
 .pnl .soc a{display:block;line-height:0;color:#000;transition:opacity .35s ease,transform .35s cubic-bezier(.22,.7,.2,1)}
 .pnl .soc a:hover{opacity:.6;transform:translateY(-2px)}
 .pnl .soc svg{width:20px;height:20px;display:block}
-@media (max-width:900px){.hdi .dn{display:none!important}.pmx .pnl{left:0;padding-left:clamp(24px,5vw,96px)}.pnl .pgm{flex-direction:column;align-items:flex-start;font-size:18px}.pnl .pmob{display:contents}.pnl .dup{display:none}}
-@media (prefers-reduced-motion:reduce){.pmx .pnl,.pnl .pgm a,.pnl .pend,.pnl .pln,.pmx .scrim,.hb i,.hb i::before,.hb i::after{transition:none}}
+@media (max-width:900px){.hdi .dn{display:none!important}.pmx .pnl,.pmx .pbg{left:0}.pmx .pnl{padding-left:clamp(24px,5vw,96px)}.pnl .pgm{flex-direction:column;align-items:flex-start;font-size:18px}.pnl .pmob{display:contents}.pnl .dup{display:none}}
+@media (prefers-reduced-motion:reduce){.pmx .pbg,.pmx .pnl,.pnl .pgm a,.pnl .pend,.pnl .pln,.pmx .scrim,.hb i,.hb i::before,.hb i::after{transition:none}}
 </style>
 <style id="mot">
 /* Hareket katmani: hicbir sey tak diye acilip kapanmasin */
@@ -205,6 +207,7 @@ dialog.closing::backdrop{animation:bdOut .38s ease both}
 <button class="hb" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="pm"><i></i></button>
 <div class="pmx" id="pm" aria-hidden="true">
   <div class="scrim" data-close></div>
+  <div class="pbg" data-close></div>
   <div class="pnl" role="dialog" aria-modal="true" aria-label="Menü">
     <div class="pln"></div>
     <nav class="pgm" aria-label="Menü"><span class="pmob"><a class="ul" href="decus.html">Decus</a><a class="ul" href="mutfaklar.html">Koleksiyon</a><a class="ul" href="mekanlar.html">Mekânlar</a><a class="ul" href="magazalar.html">Mağazalar</a></span><a class="ul" href="gunluk.html">Günlük</a><a class="ul dup" href="magazalar.html">Mağazalarımız</a><a class="ul" href="iletisim.html">İletişim</a></nav>
