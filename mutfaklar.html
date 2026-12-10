@@ -128,8 +128,7 @@ body{overflow-x:clip}
 #hd,#hd.sc,#hd.sub{position:fixed!important;top:0;left:0;right:0;z-index:60!important;background:transparent!important;box-shadow:none!important;border:0!important;color:#fff;mix-blend-mode:difference}
 #hd a{color:#fff}
 body:has(#hd.sub){padding-top:88px}
-.hbg{position:fixed;top:0;left:0;right:0;height:88px;z-index:54;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);opacity:0;pointer-events:none;transition:opacity .6s ease}
-.hbg.on{opacity:1}
+.hbg{position:fixed;top:0;left:0;right:0;height:88px;z-index:54;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);opacity:0;pointer-events:none;transition:opacity .2s linear}
 .hdi{max-width:1440px;margin:0 auto;padding:0 calc(clamp(24px,5vw,96px) + 56px) 0 clamp(24px,5vw,96px);height:88px;display:flex;align-items:center;gap:40px;box-sizing:border-box}
 .hdi .lg{display:block;line-height:0;margin-right:auto}
 .hdi .lg img{height:24px;width:auto;display:block}
@@ -257,7 +256,7 @@ dialog.closing::backdrop{animation:bdOut .38s ease both}
 </footer>
 </div>
 <script id="hdxjs">
-(function(){const g=document.querySelector('.hbg');if(g){const f=()=>g.classList.toggle('on',scrollY>40);addEventListener('scroll',f,{passive:true});f()}})();
+(function(){const g=document.querySelector('.hbg');if(!g)return;let q=0;const f=()=>{q=0;const k=Math.max(0,Math.min(1,scrollY/320));g.style.opacity=(k*k*(3-2*k)).toFixed(3)};addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(f)}},{passive:true});f()})();
 (function(){const m=document.getElementById('pm'),b=document.querySelector('.hb'),n=document.querySelector('.hdi .dn');if(!m||!b)return;
 function place(){if(!n||getComputedStyle(n).display==='none'){m.style.removeProperty('--pl');m.style.removeProperty('--pp');return}const l=n.getBoundingClientRect().left,g=48;m.style.setProperty('--pl',Math.max(0,l-g)+'px');m.style.setProperty('--pp',g+'px')}
 function op(){place();m.classList.add('on');b.classList.add('x');m.setAttribute('aria-hidden','false');b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Menüyü kapat');}
