@@ -241,7 +241,7 @@ const u=()=>{p.disabled=s.scrollLeft<4;n.disabled=s.scrollLeft+s.clientWidth>=s.
 <script>
 {const h=document.getElementById('hd');if(h&&!h.classList.contains('sub')){const f=()=>h.classList.toggle('sc',scrollY>40);addEventListener('scroll',f,{passive:true});f()}}
 </script>
-<script src="gunluk.js"></script>
+<script src="gunluk.js?v=20261210"></script>
 <script>
 {const P=(window.GUNLUK||[]).slice().sort((a,b)=>b.tarih.localeCompare(a.tarih)).slice(0,3),S=document.getElementById('gunluk');
 if(S&&P.length){const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];const tr=t=>{const[y,m,d]=t.split('-').map(Number);return d+' '+AY[m-1]+' '+y};
