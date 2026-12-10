@@ -55,6 +55,18 @@ img{max-width:100%}
 .dd:not(:hover):not(:focus-within) .ddm a{transition-delay:0s}
 .mmn .mh{padding:14px 18px 6px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
 .mmn a.ms{padding:10px 18px 10px 32px;border-bottom:0}
+.msl{display:flex;gap:clamp(16px,2vw,32px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:8px}
+.msl::-webkit-scrollbar{display:none}
+.msl .mc{flex:0 0 clamp(260px,40%,560px);scroll-snap-align:start;color:inherit;min-width:0}
+.msl .mc img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;transition:opacity .35s}
+.msl .mc:hover img{opacity:.85}
+.msl .mc p{margin:20px 0 6px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+.msl .mc h3{margin:0;font-size:24px;line-height:1.15;font-weight:300}
+.mnav{display:flex;align-items:center;gap:24px}
+.mnav button{font:inherit;font-size:22px;font-weight:200;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;transition:opacity .3s}
+.mnav button:hover{opacity:.5}.mnav button:disabled{opacity:.2;cursor:default}
+.mnav button:focus-visible{outline:1px solid #000;outline-offset:2px}
+@media(max-width:600px){.msl .mc{flex-basis:82%}}
 </style>
 </head>
 <body>
@@ -109,32 +121,10 @@ img{max-width:100%}
   <div style="max-width: 1440px; margin: 0 auto; padding: 120px clamp(24px, 5vw, 96px) 200px; box-sizing: border-box;">
     <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: 64px;">
       <h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 56px); line-height: 1; font-weight: 200; letter-spacing: -0.02em;">Mekânlar</h2>
-      <a class="ul" href="mekanlar.html" style="font-size: 13px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;">Tüm mekânlar →</a>
+      <div class="mnav"><button type="button" id="mpv" aria-label="Önceki mekân">←</button><button type="button" id="mnx" aria-label="Sonraki mekân">→</button><a class="ul" href="mekanlar.html" style="font-size: 13px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;">Tüm mekânlar →</a></div>
     </div>
 
-    <article style="margin-bottom: 120px;">
-      <img src="img/mekan-2.jpg" alt="Koyu antrasit kulpsuz mutfak, ankastre kahve makinesi ve ışıklı vitrin dolabı" style="width: 100%; aspect-ratio: 16 / 8; object-fit: cover; object-position: center 45%; display: block;">
-      <div style="display: flex; gap: 64px; margin-top: 32px; flex-wrap: wrap; align-items: baseline;">
-        <p style="flex: 0 0 220px; margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;">Proje 01</p>
-        <div style="flex: 1 1 480px;">
-          <h3 style="margin: 0 0 16px; font-size: clamp(28px, 3vw, 44px); line-height: 1.1; font-weight: 300;">[Konum], [Yıl]</h3>
-          <p style="margin: 0; font-size: 18px; line-height: 1.6; max-width: 620px;">[Projenin kısa hikâyesi: mekân, kullanan aile ve çözülen ihtiyaç — 2–3 cümle.]</p>
-        </div>
-      </div>
-    </article>
-
-    <div style="display: flex; gap: 48px; flex-wrap: wrap;">
-      <article style="flex: 1 1 420px;">
-        <img src="img/mekan-3.jpg" alt="Kırmızı damarlı mermer ada, beyaz kulpsuz dolaplar ve havuza açılan geniş pencere" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 60%; display: block;">
-        <p style="margin: 24px 0 8px; font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;">Proje 02</p>
-        <h3 style="margin: 0; font-size: 28px; line-height: 1.15; font-weight: 300;">[Konum], [Yıl]</h3>
-      </article>
-      <article style="flex: 1 1 420px; padding-top: 160px;">
-        <img src="img/mekan-1.jpg" alt="Açık renk taş tezgahlı meşe ada, bar tabureleri ve ocakta kırmızı tencere" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 30% center; display: block;">
-        <p style="margin: 24px 0 8px; font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;">Proje 03</p>
-        <h3 style="margin: 0; font-size: 28px; line-height: 1.15; font-weight: 300;">[Konum], [Yıl]</h3>
-      </article>
-    </div>
+    <div class="msl" id="msl" aria-label="Seçilmiş mekânlar"><a class="mc" href="mekanlar.html#proje-7"><img src="img/mekan-2.jpg" alt="Koyu antrasit kulpsuz mutfak, ankastre kahve makinesi ve ışıklı vitrin dolabı" loading="lazy" style="object-position:center 45%"><p>Proje 01</p><h3>Konum, yıl</h3></a><a class="mc" href="mekanlar.html#proje-5"><img src="img/mekan-3.jpg" alt="Kırmızı damarlı mermer ada, beyaz kulpsuz dolaplar ve havuza açılan geniş pencere" loading="lazy" style="object-position:center 60%"><p>Proje 02</p><h3>Konum, yıl</h3></a><a class="mc" href="mekanlar.html#proje-6"><img src="img/mekan-1.jpg" alt="Açık renk taş tezgahlı meşe ada, bar tabureleri ve ocakta kırmızı tencere" loading="lazy" style="object-position:30% center"><p>Proje 03</p><h3>Konum, yıl</h3></a></div>
   </div>
 </section>
 
@@ -213,6 +203,12 @@ let x0=null;h.addEventListener('pointerdown',e=>{if(e.target.closest('a,button')
 h.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40){go(c+(dx<0?1:-1));restart()}});
 h.tabIndex=-1;document.addEventListener('keydown',e=>{if(!h.contains(document.activeElement)&&document.activeElement!==document.body)return;const r=h.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(e.key==='ArrowRight'){go(c+1);restart()}if(e.key==='ArrowLeft'){go(c-1);restart()}});
 go(0);restart()}}
+</script>
+<script>
+{const s=document.getElementById('msl'),p=document.getElementById('mpv'),n=document.getElementById('mnx');if(s&&p&&n){
+const st=()=>s.children[0].getBoundingClientRect().width+parseFloat(getComputedStyle(s).columnGap||0);
+p.onclick=()=>s.scrollBy({left:-st(),behavior:'smooth'});n.onclick=()=>s.scrollBy({left:st(),behavior:'smooth'});
+const u=()=>{p.disabled=s.scrollLeft<4;n.disabled=s.scrollLeft+s.clientWidth>=s.scrollWidth-4};s.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()}}
 </script>
 </body>
 </html>
