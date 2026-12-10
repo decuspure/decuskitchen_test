@@ -127,6 +127,7 @@ body{overflow-x:clip}
 .empty{margin:0 0 160px;font-size:18px;border-top:1px solid #000;padding-top:20px}
 .gv{position:relative;aspect-ratio:16/9;background:#000;margin:0 0 48px}
 .gv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.gv.ig{aspect-ratio:auto;height:760px;max-width:420px;background:#fff}
 .gtx p{font-size:19px;line-height:1.6;max-width:680px;margin:0 0 18px}
 </style>
 </head>
@@ -207,7 +208,7 @@ function show(){const p=P.find(x=>x.id===location.hash.slice(1));
  D.innerHTML=`<div class="bleed cover"><img src="${esc(p.kapak)}" alt="${esc(p.baslik)}"><a class="back" href="#">← Günlük</a></div>
  <div class="info"><div><h1>${esc(p.baslik)}</h1><p>${esc(p.ozet||'')}</p></div><dl><div><dt>Tür</dt><dd>${esc(p.tur)}</dd></div><div><dt>Tarih</dt><dd>${tarih(p.tarih)}</dd></div>${p.yer?`<div><dt>Yer</dt><dd>${esc(p.yer)}</dd></div>`:''}</dl></div>
  <div class="gtx" style="padding-top:56px">${(p.metin||[]).map(t=>`<p>${esc(t)}</p>`).join('')}</div>
- ${p.video?`<div class="gv"><iframe src="${esc(p.video)}" title="${esc(p.baslik)} videosu" allowfullscreen loading="lazy"></iframe></div>`:''}
+ ${p.video?`<div class="gv${/instagram\.com/.test(p.video)?' ig':''}"><iframe src="${esc(p.video)}" title="${esc(p.baslik)} videosu" allowfullscreen loading="lazy"></iframe></div>`:''}
  ${g.length>1?`<section class="sl" aria-label="Fotoğraflar"><div class="slh"><span id="sc">1 / ${g.length}</span><span class="bt"><button type="button" id="sp" aria-label="Önceki fotoğraf">←</button><button type="button" id="sn" aria-label="Sonraki fotoğraf">→</button></span></div><div class="bleed tr" id="tr" tabindex="0">${g.map(m=>`<div class="s"><button type="button" class="z" data-src="${esc(m)}" aria-label="Büyüt"><img src="${esc(m)}" alt="${esc(p.baslik)}" loading="lazy"></button></div>`).join('')}</div></section>`:''}
  <div class="nx"><a class="ul" href="#">← Günlük</a></div>`;
  W.hidden=true;H.hidden=true;D.hidden=false;scrollTo(0,0);bindZ();if(g.length>1)slider()}
