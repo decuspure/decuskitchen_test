@@ -138,13 +138,9 @@ body:has(#hd.sub){padding-top:88px}
 .hdi .lg{display:block;line-height:0;margin-right:auto}
 .hdi .lg img{height:24px;width:auto;display:block}
 .hdi .dn{display:flex;gap:32px;font-size:15px;font-weight:400;transition:opacity .5s ease,visibility 0s 0s}
-html.menu-on .ddm{display:none}
-.pnl .pkol{margin-top:44px;display:flex;flex-wrap:wrap;gap:14px 32px;font-size:15px;align-items:baseline}
-.pnl .pkol .pk{width:100%;margin:0}
-.pnl .pkol a{opacity:0;transform:translateY(-6px);transition:opacity .45s ease,transform .45s cubic-bezier(.22,.7,.2,1),background-size .5s cubic-bezier(.22,.7,.2,1)}
-.pmx.on .pkol a{opacity:1;transform:none;transition-delay:.5s}
-.pmx.on .pkol a:hover{opacity:.72;transition-delay:0s}
-html.nav-off:not(.menu-on) .hdi .dn{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s .45s}
+.kn{display:flex;flex-wrap:wrap;gap:12px 32px;margin:0 0 40px;font-size:15px}
+.kn a[aria-current]{background-size:100% 1px}
+html.menu-on .hdi .dn,html.nav-off .hdi .dn{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s .45s}
 .ddm a:nth-child(5){transition-delay:.2s}
 /* 3 cizgi: esit cizgiler, acilinca orta kaybolur, ust-alt donerek capraz olur */
 .hb{position:fixed;top:22px;right:clamp(14px,2vw,32px);z-index:100;appearance:none;background:none;border:0;padding:0;width:44px;height:44px;cursor:pointer;color:#fff;mix-blend-mode:difference}
@@ -165,23 +161,22 @@ html.nav-off:not(.menu-on) .hdi .dn{opacity:0;visibility:hidden;pointer-events:n
 .pmx .pnl{overscroll-behavior:contain;position:absolute;top:0;right:0;bottom:0;left:var(--pl,45%);background:transparent;color:#000;overflow-y:auto;box-sizing:border-box;padding:88px calc(clamp(24px,5vw,96px) + 56px) 48px var(--pp,48px);display:flex;flex-direction:column}
 .pmx .pbg{position:absolute;top:0;right:0;bottom:0;left:var(--pl,45%);background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(22px) saturate(1.1);backdrop-filter:blur(22px) saturate(1.1);clip-path:inset(0 0 0 100%);transition:clip-path .85s cubic-bezier(.65,0,.25,1) .1s;will-change:clip-path}
 .pmx.on .pbg{clip-path:inset(0 0 0 0);transition-delay:0s}
-.pnl .pln{height:1px;background:#000;margin:0 0 26px;transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.22,.7,.2,1)}
+.pnl .pln{height:1px;background:#000;margin:0 0 28px;transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.22,.7,.2,1)}
 .pmx.on .pln{transition-delay:.35s}
 .pmx.on .pln{transform:none}
-.pnl .pgm{display:flex;flex-wrap:wrap;gap:14px 32px;font-size:15px;font-weight:400}
+.pnl .pgm{display:flex;flex-direction:column;align-items:flex-start;gap:16px;font-size:15px;font-weight:400}
 .pnl .pgm a,.pnl .pend{opacity:0;transform:translateY(-6px);transition:opacity .45s ease,transform .45s cubic-bezier(.22,.7,.2,1),background-size .5s cubic-bezier(.22,.7,.2,1)}
 .pmx.on .pgm a,.pmx.on .pend{opacity:1;transform:none}
-.pmx.on .pgm a:nth-of-type(1){transition-delay:.45s}.pmx.on .pgm a:nth-of-type(2){transition-delay:.5s}.pmx.on .pgm a:nth-of-type(3){transition-delay:.55s}.pmx.on .pgm a:nth-of-type(4){transition-delay:.6s}
+.pmx.on .pgm a:nth-of-type(1){transition-delay:.45s}.pmx.on .pgm a:nth-of-type(2){transition-delay:.5s}.pmx.on .pgm a:nth-of-type(3){transition-delay:.55s}.pmx.on .pgm a:nth-of-type(4){transition-delay:.6s}.pmx.on .pgm a:nth-of-type(5){transition-delay:.65s}.pmx.on .pgm a:nth-of-type(6){transition-delay:.7s}
 .pmx.on .pgm a:hover{opacity:.72;transition-delay:0s}
-.pnl .pmob{display:none}
 .pnl .pend{margin-top:auto;display:flex;justify-content:space-between;gap:32px;align-items:center;font-size:13px;font-weight:500;letter-spacing:.12em}
-.pmx.on .pend{transition-delay:.6s}
+.pmx.on .pend{transition-delay:.75s}
 .pnl .pend a{font-weight:400}
 .pnl .soc{display:flex;gap:22px;align-items:center}
 .pnl .soc a{display:block;line-height:0;color:#000;transition:opacity .35s ease,transform .35s cubic-bezier(.22,.7,.2,1)}
 .pnl .soc a:hover{opacity:.6;transform:translateY(-2px)}
 .pnl .soc svg{width:20px;height:20px;display:block}
-@media (max-width:900px){.hdi .dn{display:none!important}.pmx .pnl,.pmx .pbg{left:0}.pmx .pnl{padding-left:clamp(24px,5vw,96px)}.pnl .pgm{flex-direction:column;align-items:flex-start;font-size:18px}.pnl .pmob{display:contents}.pnl .dup{display:none}}
+@media (max-width:900px){.hdi .dn{display:none!important}.pmx .pnl,.pmx .pbg{left:0}.pmx .pnl{padding-left:clamp(24px,5vw,96px)}.pnl .pgm{font-size:18px}}
 </style>
 <style id="mot">
 /* Hareket katmani: hicbir sey tak diye acilip kapanmasin */
@@ -233,7 +228,7 @@ dialog.closing::backdrop{animation:bdOut .38s ease both}
     <a class="lg" href="index.html" aria-label="DECUS Kitchen ana sayfa"><img src="img/decus-logo-white.svg" alt="DECUS"></a>
     <nav class="dn" aria-label="Ana menü">
       <a class="ul" href="decus.html">Decus</a>
-      <div class="dd"><a class="ul" href="mutfaklar.html" aria-haspopup="true">Koleksiyon</a><div class="ddm"><a href="mutfaklar.html">Mutfaklar</a><a href="banyolar.html">Banyolar</a><a href="yasam-alanlari.html">Yaşam alanları</a><a href="materyaller.html">Materyaller</a></div></div>
+      <a class="ul" href="mutfaklar.html">Koleksiyon</a>
       <a class="ul" href="mekanlar.html">Mekânlar</a>
       <a class="ul" href="magazalar.html">Mağazalar</a>
     </nav>
@@ -246,13 +241,12 @@ dialog.closing::backdrop{animation:bdOut .38s ease both}
   <div class="pbg" data-close></div>
   <div class="pnl" role="dialog" aria-modal="true" aria-label="Menü">
     <div class="pln"></div>
-    <nav class="pgm" aria-label="Menü"><span class="pmob"><a class="ul" href="decus.html">Decus</a><a class="ul" href="mutfaklar.html">Koleksiyon</a><a class="ul" href="mekanlar.html">Mekânlar</a><a class="ul" href="magazalar.html">Mağazalar</a></span><a class="ul" href="gunluk.html">Günlük</a><a class="ul dup" href="magazalar.html">Mağazalarımız</a><a class="ul" href="iletisim.html">İletişim</a></nav>
-    <div class="pkol"><p class="pk">Koleksiyon</p><a class="ul" href="mutfaklar.html">Mutfaklar</a><a class="ul" href="banyolar.html">Banyolar</a><a class="ul" href="yasam-alanlari.html">Yaşam alanları</a><a class="ul" href="materyaller.html">Materyaller</a></div>
+    <nav class="pgm" aria-label="Menü"><a class="ul" href="decus.html">Decus</a><a class="ul" href="mutfaklar.html">Koleksiyon</a><a class="ul" href="mekanlar.html">Mekânlar</a><a class="ul" href="magazalar.html">Mağazalar</a><a class="ul" href="gunluk.html">Günlük</a><a class="ul" href="iletisim.html">İletişim</a></nav>
     <div class="pend"><span class="soc"><a href="#facebook" data-sosyal="facebook" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5H16l.4-3H13.5V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg></a><a href="https://www.instagram.com/decuskitchen_tr/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a><a href="#youtube" data-sosyal="youtube" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></a></span><span><b style="font-weight:500">TR</b> / <a class="ul" href="#en">EN</a></span></div>
   </div>
 </div>
 <main class="wrap">
-<section class="ph"><p class="k">Koleksiyon</p><h1>Materyaller</h1><p class="i">Lake, ahşap, lamine yüzey ve gövde; her malzeme dokunuşa, kullanıma ve zamana göre seçilir.</p></section>
+<section class="ph"><nav class="kn" aria-label="Koleksiyon"><a class="ul" href="mutfaklar.html">Mutfaklar</a><a class="ul" href="banyolar.html">Banyolar</a><a class="ul" href="yasam-alanlari.html">Yaşam alanları</a><a class="ul" href="materyaller.html" aria-current="page">Materyaller</a></nav><h1>Materyaller</h1><p class="i">Lake, ahşap, lamine yüzey ve gövde; her malzeme dokunuşa, kullanıma ve zamana göre seçilir.</p></section>
 </main>
 <div class="wrap mrows"><article class="mr"><img class="pic" src="img/klasik-final.jpg" alt="Gri lake, profilli mutfak kapakları" loading="lazy" style="object-position:72% 80%"><div><span class="n">01</span><h2>Lake</h2><p>Kat kat uygulanan boyayla elde edilen pürüzsüz, kesintisiz bir yüzey. Mat ya da parlak bitişle, geniş bir renk yelpazesinde üretilir; sade modern kapaklardan profilli klasik kapaklara kadar her çizgiye uyum sağlar.</p></div></article><article class="mr"><img class="pic" src="img/rimini-final.jpg" alt="Ceviz kaplama boy dolap kapakları" loading="lazy" style="object-position:28% 42%"><div><span class="n">02</span><h2>Ahşap</h2><p>Doğal ahşap kaplama; damarı ve tonu seçilerek kapaktan kapağa eşleştirilir. Zamanla derinleşen dokusuyla mutfağa sıcaklık ve karakter katar.</p></div></article><article class="mr"><img class="pic" src="img/giris-h2.jpg" alt="Açık renk düz boy dolap kapakları" loading="lazy" style="object-position:68% 40%"><div><span class="n">03</span><h2>Lamine yüzey</h2><p>Darbeye, ısıya ve çizilmeye dayanıklı, kolay temizlenen bir yüzey. Ahşap ve taş dokularından düz renklere kadar geniş seçeneğiyle yoğun günlük kullanım için idealdir.</p></div></article><article class="mr"><div class="ph0 pic" aria-hidden="true"><span>Gövde</span></div><div><span class="n">04</span><h2>Gövde</h2><p>Mutfağın görünmeyen iskeleti. Neme ve yüke dayanıklı panellerden, mekânın ölçüsüne göre üretilir; kapakların ve tezgahın yıllarca düzgün kalmasını sağlar.</p></div></article></div>
 <footer id="profesyoneller" class="inv" style="background: #000; color: #fff; border-top: 1px solid #fff;">
