@@ -96,7 +96,14 @@ body:has(#hd.sub){padding-top:88px}
 .hdi{max-width:1440px;margin:0 auto;padding:0 calc(clamp(24px,5vw,96px) + 56px) 0 clamp(24px,5vw,96px);height:88px;display:flex;align-items:center;gap:40px;box-sizing:border-box}
 .hdi .lg{display:block;line-height:0;margin-right:auto}
 .hdi .lg img{height:24px;width:auto;display:block}
-.hdi .dn{display:flex;gap:32px;font-size:15px;font-weight:400}
+.hdi .dn{display:flex;gap:32px;font-size:15px;font-weight:400;transition:opacity .5s ease,visibility 0s 0s}
+html.menu-on .ddm{display:none}
+.pnl .pkol{margin-top:44px;display:flex;flex-wrap:wrap;gap:14px 32px;font-size:15px;align-items:baseline}
+.pnl .pkol .pk{width:100%;margin:0}
+.pnl .pkol a{opacity:0;transform:translateY(-6px);transition:opacity .45s ease,transform .45s cubic-bezier(.22,.7,.2,1),background-size .5s cubic-bezier(.22,.7,.2,1)}
+.pmx.on .pkol a{opacity:1;transform:none;transition-delay:.5s}
+.pmx.on .pkol a:hover{opacity:.72;transition-delay:0s}
+html.nav-off:not(.menu-on) .hdi .dn{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s .45s}
 .ddm a:nth-child(5){transition-delay:.2s}
 /* 3 cizgi: esit cizgiler, acilinca orta kaybolur, ust-alt donerek capraz olur */
 .hb{position:fixed;top:22px;right:clamp(14px,2vw,32px);z-index:100;appearance:none;background:none;border:0;padding:0;width:44px;height:44px;cursor:pointer;color:#fff;mix-blend-mode:difference}
@@ -200,6 +207,7 @@ dialog.closing::backdrop{animation:bdOut .38s ease both}
   <div class="pnl" role="dialog" aria-modal="true" aria-label="Menü">
     <div class="pln"></div>
     <nav class="pgm" aria-label="Menü"><span class="pmob"><a class="ul" href="decus.html">Decus</a><a class="ul" href="mutfaklar.html">Koleksiyon</a><a class="ul" href="mekanlar.html">Mekânlar</a><a class="ul" href="magazalar.html">Mağazalar</a></span><a class="ul" href="gunluk.html">Günlük</a><a class="ul dup" href="magazalar.html">Mağazalarımız</a><a class="ul" href="iletisim.html">İletişim</a></nav>
+    <div class="pkol"><p class="pk">Koleksiyon</p><a class="ul" href="mutfaklar.html">Mutfaklar</a><a class="ul" href="banyolar.html">Banyolar</a><a class="ul" href="yasam-alanlari.html">Yaşam alanları</a><a class="ul" href="materyaller.html">Materyaller</a></div>
     <div class="pend"><span class="soc"><a href="#facebook" data-sosyal="facebook" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5H16l.4-3H13.5V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg></a><a href="https://www.instagram.com/decuskitchen_tr/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a><a href="#youtube" data-sosyal="youtube" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></a></span><span><b style="font-weight:500">TR</b> / <a class="ul" href="#en">EN</a></span></div>
   </div>
 </div>
@@ -344,11 +352,11 @@ if(S&&P.length){const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','
 document.getElementById('gstrip').innerHTML=P.map(p=>`<a class="gc" href="gunluk.html#${esc(p.id)}"><img src="${esc(p.kapak)}" alt="${esc(p.baslik)}" loading="lazy"><span class="m"><span>${esc(p.tur)}</span><span>${tr(p.tarih)}</span></span><h3>${esc(p.baslik)}</h3></a>`).join('');S.hidden=false}}
 </script>
 <script id="hdxjs">
-(function(){const g=document.querySelector('.hbg');if(!g)return;let q=0;const f=()=>{q=0;const k=Math.max(0,Math.min(1,scrollY/320));g.style.opacity=(k*k*(3-2*k)).toFixed(3)};addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(f)}},{passive:true});f()})();
+(function(){const g=document.querySelector('.hbg');if(!g)return;let q=0;const f=()=>{q=0;const k=Math.max(0,Math.min(1,scrollY/320));g.style.opacity=(k*k*(3-2*k)).toFixed(3);document.documentElement.classList.toggle('nav-off',scrollY>80)};addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(f)}},{passive:true});f()})();
 (function(){const m=document.getElementById('pm'),b=document.querySelector('.hb'),n=document.querySelector('.hdi .dn');if(!m||!b)return;
 function place(){if(!n||getComputedStyle(n).display==='none'){m.style.removeProperty('--pl');m.style.removeProperty('--pp');return}const l=n.getBoundingClientRect().left,g=48;m.style.setProperty('--pl',Math.max(0,l-g)+'px');m.style.setProperty('--pp',g+'px')}
-function op(){place();m.classList.add('on');b.classList.add('x');m.setAttribute('aria-hidden','false');b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Menüyü kapat');}
-function cl(){m.classList.remove('on');b.classList.remove('x');m.setAttribute('aria-hidden','true');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Menüyü aç');}
+function op(){place();document.documentElement.classList.add('menu-on');m.classList.add('on');b.classList.add('x');m.setAttribute('aria-hidden','false');b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Menüyü kapat');}
+function cl(){document.documentElement.classList.remove('menu-on');m.classList.remove('on');b.classList.remove('x');m.setAttribute('aria-hidden','true');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Menüyü aç');}
 b.addEventListener('click',()=>m.classList.contains('on')?cl():op());m.querySelectorAll('[data-close]').forEach(e=>e.addEventListener('click',cl));
 const stop=e=>{if(!m.classList.contains('on'))return;const p=m.querySelector('.pnl');if(p.contains(e.target)&&p.scrollHeight>p.clientHeight)return;e.preventDefault()};m.addEventListener('wheel',stop,{passive:false});m.addEventListener('touchmove',stop,{passive:false});
 addEventListener('resize',()=>{if(m.classList.contains('on'))place()});
