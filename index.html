@@ -70,6 +70,21 @@ img{max-width:100%}
 #hd{position:fixed!important;top:0;left:0;right:0;z-index:60!important;transition:background-color .35s ease,box-shadow .35s ease}
 #hd.sc{background:#fff!important;box-shadow:0 1px 0 rgba(0,0,0,.12)}
 #hd.sub{position:sticky!important;background:#fff!important;border-bottom:0!important;box-shadow:0 1px 0 rgba(0,0,0,.12)}
+.gstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
+@media(max-width:900px){.gstrip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.gstrip{grid-template-columns:minmax(0,1fr)}}
+.gf{display:flex;gap:28px;flex-wrap:wrap;margin:0 0 40px}
+.gf button{font:inherit;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;border:0;background:none;padding:6px 0;cursor:pointer;color:#000;opacity:.45;transition:opacity .3s}
+.gf button[aria-pressed=true],.gf button:hover{opacity:1}
+.gc{display:block;color:#000}
+.gc img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;transition:opacity .35s}
+.gc:hover img{opacity:.85}
+.gc .m{display:flex;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid #000;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.gc h3{margin:12px 0 0;font-size:22px;line-height:1.2;font-weight:300}
+.empty{margin:0 0 160px;font-size:18px;border-top:1px solid #000;padding-top:20px}
+.gv{position:relative;aspect-ratio:16/9;background:#000;margin:0 0 48px}
+.gv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.gtx p{font-size:19px;line-height:1.6;max-width:680px;margin:0 0 18px}
 </style>
 </head>
 <body>
@@ -149,6 +164,16 @@ img{max-width:100%}
   </div>
 </section>
 
+<section id="gunluk" hidden style="border-top: 1px solid #000;">
+  <div style="max-width: 1440px; margin: 0 auto; padding: 120px clamp(24px, 5vw, 96px) 140px; box-sizing: border-box;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: 56px;">
+      <h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 56px); line-height: 1; font-weight: 200; letter-spacing: -0.02em;">Günlük</h2>
+      <a class="ul" href="gunluk.html" style="font-size: 13px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;">Tüm yazılar →</a>
+    </div>
+    <div class="gstrip" id="gstrip"></div>
+  </div>
+</section>
+
 <!-- 6 SHOWROOM (inverted) -->
 <section id="magazalar" class="inv" style="background: #000; color: #fff;">
   <div style="max-width: 1440px; margin: 0 auto; padding: 160px clamp(24px, 5vw, 96px); box-sizing: border-box;">
@@ -215,6 +240,12 @@ const u=()=>{p.disabled=s.scrollLeft<4;n.disabled=s.scrollLeft+s.clientWidth>=s.
 </script>
 <script>
 {const h=document.getElementById('hd');if(h&&!h.classList.contains('sub')){const f=()=>h.classList.toggle('sc',scrollY>40);addEventListener('scroll',f,{passive:true});f()}}
+</script>
+<script src="gunluk.js"></script>
+<script>
+{const P=(window.GUNLUK||[]).slice().sort((a,b)=>b.tarih.localeCompare(a.tarih)).slice(0,3),S=document.getElementById('gunluk');
+if(S&&P.length){const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];const tr=t=>{const[y,m,d]=t.split('-').map(Number);return d+' '+AY[m-1]+' '+y};
+document.getElementById('gstrip').innerHTML=P.map(p=>`<a class="gc" href="gunluk.html#${esc(p.id)}"><img src="${esc(p.kapak)}" alt="${esc(p.baslik)}" loading="lazy"><span class="m"><span>${esc(p.tur)}</span><span>${tr(p.tarih)}</span></span><h3>${esc(p.baslik)}</h3></a>`).join('');S.hidden=false}}
 </script>
 </body>
 </html>
