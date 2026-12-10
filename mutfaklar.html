@@ -176,8 +176,21 @@ body:has(#hd.sub){padding-top:88px}
 /* Hareket katmani: hicbir sey tak diye acilip kapanmasin */
 :root{--ez:cubic-bezier(.22,.7,.2,1)}
 @keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-:is(body>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(script):not(style):not(dialog):not(:has(#hd)),body>:has(#hd)>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(script):not(style):not(dialog)){animation:pgIn .8s var(--ez) both}
-html.leaving :is(body>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(script):not(style):not(dialog):not(:has(#hd)),body>:has(#hd)>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(script):not(style):not(dialog)){opacity:0!important;transform:translateY(-6px);transition:opacity .35s ease,transform .35s ease}
+:is(body>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(script):not(style):not(dialog):not(:has(#hd)),body>:has(#hd)>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(script):not(style):not(dialog)){animation:pgIn .8s var(--ez) both}
+html::after{content:'';position:fixed;inset:0;background:#fff;z-index:58;transform:translateY(100%);pointer-events:none}
+html.pt-out::after{transform:none;transition:transform .45s cubic-bezier(.7,0,.3,1)}
+html.pt-in::after{transform:none}
+html.pt-reveal::after{transform:translateY(-100%);transition:transform .6s cubic-bezier(.7,0,.3,1)}
+html:is(.ld,.pt-in) :is(body>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(script):not(style):not(dialog):not(:has(#hd)),body>:has(#hd)>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(script):not(style):not(dialog)){animation-play-state:paused}
+.ldr{display:none}
+html.ld .ldr{display:flex;position:fixed;inset:0;z-index:300;background:#fff;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:transform .75s cubic-bezier(.7,0,.3,1)}
+.ldr img{height:34px;width:auto;display:block;clip-path:inset(0 100% 0 0);animation:ldDraw .75s cubic-bezier(.65,0,.35,1) .1s forwards}
+.ldr i{display:block;width:120px;height:1px;background:#000;transform:scaleX(0);transform-origin:left;animation:ldLine .55s cubic-bezier(.22,.7,.2,1) .45s forwards}
+html.ld-out .ldr{transform:translateY(-100%)}
+@keyframes ldDraw{to{clip-path:inset(0 0 0 0)}}
+@keyframes ldLine{to{transform:none}}
+html.ld-out #top .hs.on{animation:kb 1.8s cubic-bezier(.22,.7,.2,1)}
+@keyframes kb{from{transform:scale(1.06)}to{transform:scale(1)}}
 html.swap main{opacity:0;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform 1s var(--ez)}
 .rv.in{opacity:1;transform:none}
@@ -190,10 +203,12 @@ dialog.closing::backdrop{animation:bdOut .38s ease both}
 @keyframes dlgOut{from{opacity:1;transform:none}to{opacity:0;transform:scale(.97)}}
 @keyframes bdIn{from{opacity:0}to{opacity:1}}
 @keyframes bdOut{from{opacity:1}to{opacity:0}}
-@media (prefers-reduced-motion:reduce){:is(body>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(script):not(style):not(dialog):not(:has(#hd)),body>:has(#hd)>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(script):not(style):not(dialog)){animation:none!important}.rv{opacity:1;transform:none;transition:none}dialog[open],dialog.closing,dialog::backdrop{animation:none!important}html.leaving :is(body>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(script):not(style):not(dialog):not(:has(#hd)),body>:has(#hd)>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(script):not(style):not(dialog)),html.swap main{opacity:1!important;transform:none!important}}
+@media (prefers-reduced-motion:reduce){html::after,.ldr{display:none!important}:is(body>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(script):not(style):not(dialog):not(:has(#hd)),body>:has(#hd)>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(script):not(style):not(dialog)){animation:none!important}.rv{opacity:1;transform:none;transition:none}dialog[open],dialog.closing,dialog::backdrop{animation:none!important}html.swap main{opacity:1!important;transform:none!important}}
 </style>
+<script id="motpre">(function(){var H=document.documentElement;try{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;if(sessionStorage.getItem('dc-pt')==='1')H.className+=' pt-in';else if(!sessionStorage.getItem('dc-seen'))H.className+=' ld'}catch(e){}setTimeout(function(){H.classList.remove('pt-in','ld')},3500)})();</script>
 </head>
 <body>
+<div class="ldr" aria-hidden="true"><img src="img/decus-logo.svg" alt=""><i></i></div>
 <div style="position: relative; font-family: 'Commissioner', system-ui, sans-serif; font-variation-settings: 'FLAR' 100; font-weight: 300; color: #000; background: #fff; width: 100%;">
 <!-- HEADER -->
 <header id="hd" class="sub">
@@ -271,8 +286,12 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))c
 /* sayfa gecisi: ic linklerde yumusak cikis */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;
  const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;if(u.pathname===location.pathname)return;
- e.preventDefault();if(R){location.href=u.href;return}H.classList.add('leaving');setTimeout(()=>{location.href=u.href},360)});
-addEventListener('pageshow',e=>{H.classList.remove('leaving')});
+ e.preventDefault();if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},470)});
+addEventListener('pageshow',e=>{if(e.persisted){H.classList.remove('pt-out','pt-in','pt-reveal','ld','ld-out')}});
+const go=()=>{try{sessionStorage.removeItem('dc-pt');sessionStorage.setItem('dc-seen','1')}catch(_){}
+ if(H.classList.contains('ld')){setTimeout(()=>{H.classList.add('ld-out');setTimeout(()=>H.classList.remove('ld','ld-out'),800)},1050)}
+ else if(H.classList.contains('pt-in')){setTimeout(()=>{H.classList.add('pt-reveal');H.classList.remove('pt-in');setTimeout(()=>H.classList.remove('pt-reveal'),650)},80)}};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 /* liste <-> detay gecisi */
 window.MOT={swap(fn){if(R){fn();return}H.classList.add('swap');setTimeout(()=>{fn();H.style.scrollBehavior='auto';scrollTo(0,0);H.style.scrollBehavior='';reg();requestAnimationFrame(()=>requestAnimationFrame(()=>H.classList.remove('swap')))},300)},
  closeDlg(d){if(R||!d.open){d.close();return}d.classList.add('closing');setTimeout(()=>{d.classList.remove('closing');d.close()},370)}};
