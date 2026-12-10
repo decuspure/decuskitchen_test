@@ -117,25 +117,67 @@ body{overflow-x:clip}
 #hd.sc{background:#fff!important;box-shadow:0 1px 0 rgba(0,0,0,.12)}
 #hd.sub{position:sticky!important;background:#fff!important;border-bottom:0!important;box-shadow:0 1px 0 rgba(0,0,0,.12)}
 </style>
+<style id="hdx">
+#hd,#hd.sc,#hd.sub{position:fixed!important;top:0;left:0;right:0;z-index:60!important;background:transparent!important;box-shadow:none!important;border:0!important;color:#fff;mix-blend-mode:difference}
+#hd a,#hd button{color:#fff}
+body:has(#hd.sub){padding-top:88px}
+.hdi{max-width:1440px;margin:0 auto;padding:0 clamp(24px,5vw,96px);height:88px;display:flex;align-items:center;gap:40px;box-sizing:border-box}
+.hdi .lg{display:block;line-height:0;margin-right:auto}
+.hdi .lg img{height:36px;width:auto;display:block}
+.hdi .dn{display:flex;gap:32px;font-size:15px;font-weight:400}
+.hb{appearance:none;background:none;border:0;padding:0;width:44px;height:44px;margin-right:-11px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:6px;cursor:pointer}
+.hb span{display:block;height:1px;background:currentColor;width:22px;transition:width .45s cubic-bezier(.22,.7,.2,1)}
+.hb span:nth-child(2){width:16px}
+.hb:hover span:nth-child(2),.hb:focus-visible span:nth-child(2){width:22px}
+.hb:hover span:nth-child(3),.hb:focus-visible span:nth-child(3){width:12px}
+.pmx{position:fixed;inset:0;z-index:90;visibility:hidden;transition:visibility 0s .6s}
+.pmx.on{visibility:visible;transition-delay:0s}
+.pmx .scrim{position:absolute;inset:0;background:rgba(0,0,0,.28);opacity:0;transition:opacity .5s ease}
+.pmx.on .scrim{opacity:1}
+.pmx .pnl{position:absolute;top:0;right:0;bottom:0;width:min(460px,100%);background:#fff;color:#000;transform:translateX(100%);transition:transform .6s cubic-bezier(.22,.7,.2,1);overflow-y:auto;box-sizing:border-box;padding:0 clamp(24px,4vw,56px) 48px;display:flex;flex-direction:column}
+.pmx.on .pnl{transform:none}
+.pnl .ptop{height:88px;display:flex;align-items:center;justify-content:flex-end;flex:none}
+.pnl .pcl{appearance:none;background:none;border:0;padding:10px 0;font:inherit;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;color:#000}
+.pnl .pg{padding:28px 0;display:flex;flex-direction:column;align-items:flex-start;gap:12px;opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .6s cubic-bezier(.22,.7,.2,1)}
+.pmx.on .pg{opacity:1;transform:none}
+.pmx.on .pg:nth-child(2){transition-delay:.12s}.pmx.on .pg:nth-child(3){transition-delay:.18s}.pmx.on .pg:nth-child(4){transition-delay:.24s}.pmx.on .pg:nth-child(5){transition-delay:.3s}.pmx.on .pg:nth-child(6){transition-delay:.36s}
+.pnl .pk{font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;margin:0 0 6px;opacity:.55}
+.pnl .pb{font-size:30px;font-weight:200;letter-spacing:-.01em;line-height:1.15}
+.pnl .ps{font-size:16px;line-height:1.5}
+.pnl .pa{margin:0;font-size:15px;line-height:1.55;opacity:.72}
+.pnl .pmob{display:none}
+.pnl .lng{font-size:13px;font-weight:500;letter-spacing:.12em}
+.pnl .lng b{font-weight:500}.pnl .lng a{font-weight:400}
+@media (max-width:900px){.hdi .dn{display:none!important}.pnl .pmob{display:flex}}
+@media (prefers-reduced-motion:reduce){.pmx .pnl,.pnl .pg,.pmx .scrim,.hb span{transition:none}}
+</style>
 </head>
 <body>
 <div style="position: relative; font-family: 'Commissioner', system-ui, sans-serif; font-variation-settings: 'FLAR' 100; font-weight: 300; color: #000; background: #fff; width: 100%;">
 <!-- HEADER -->
-<header id="hd" class="sub" style="position: relative; border-bottom: 1px solid #000; top: 0; left: 0; right: 0; z-index: 5; background: transparent;">
-  <div style="max-width: 1440px; margin: 0 auto; padding: 0 clamp(24px, 5vw, 96px); height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;">
-    <a href="index.html" aria-label="DECUS Kitchen ana sayfa" style="display: block; line-height: 0;"><img src="img/decus-kitchen-logo.svg" alt="DECUS Kitchen" style="height: 36px; width: auto; display: block;"></a>
-    <details class="mm"><summary aria-label="Menü">Menü</summary><nav class="mmn" aria-label="Mobil menü"><a href="decus.html">Decus</a><span class="mh">Koleksiyon</span><a class="ms" href="mutfaklar.html">Mutfaklar</a><a class="ms" href="mutfak-elementleri.html">Mutfak elementleri</a><a class="ms" href="materyaller.html">Materyaller</a><a class="ms" href="sistemler.html">Sistemler</a><a href="mekanlar.html">Mekânlar</a><a href="magazalar.html">Mağazalar</a></nav></details>
-    <nav class="dn" aria-label="Ana menü" style="display: flex; gap: 32px; flex-wrap: wrap; font-size: 15px; font-weight: 400;">
+<header id="hd" class="sub">
+  <div class="hdi">
+    <a class="lg" href="index.html" aria-label="DECUS Kitchen ana sayfa"><img src="img/decus-kitchen-logo-white.svg" alt="DECUS Kitchen"></a>
+    <nav class="dn" aria-label="Ana menü">
       <a class="ul" href="decus.html">Decus</a>
       <div class="dd"><a class="ul" href="mutfaklar.html" aria-haspopup="true">Koleksiyon</a><div class="ddm"><a href="mutfaklar.html">Mutfaklar</a><a href="mutfak-elementleri.html">Mutfak elementleri</a><a href="materyaller.html">Materyaller</a><a href="sistemler.html">Sistemler</a></div></div>
-      <a class="ul" href="mekanlar.html" aria-current="page">Mekânlar</a>
+      <a class="ul" href="mekanlar.html">Mekânlar</a>
       <a class="ul" href="magazalar.html">Mağazalar</a>
     </nav>
-    <div style="display: flex; align-items: center; gap: 24px;">
-      <span style="font-size: 13px; font-weight: 500; letter-spacing: 0.12em;">TR <span style="font-weight: 400;">/</span> <a class="ul" href="#en" style="font-weight: 400;">EN</a></span>
-    </div>
+    <button class="hb" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="pm"><span></span><span></span><span></span></button>
   </div>
 </header>
+<div class="pmx" id="pm" aria-hidden="true">
+  <div class="scrim" data-close></div>
+  <div class="pnl" role="dialog" aria-modal="true" aria-label="Menü">
+    <div class="ptop"><button class="pcl" type="button" data-close>Kapat ✕</button></div>
+    <div class="pg pmob"><a class="ul pb" href="decus.html">Decus</a><a class="ul pb" href="mutfaklar.html">Koleksiyon</a><a class="ul ps" href="mutfaklar.html">Mutfaklar</a><a class="ul ps" href="mutfak-elementleri.html">Mutfak elementleri</a><a class="ul ps" href="materyaller.html">Materyaller</a><a class="ul ps" href="sistemler.html">Sistemler</a><a class="ul pb" href="mekanlar.html">Mekânlar</a><a class="ul pb" href="magazalar.html">Mağazalar</a></div>
+    <div class="pg"><a class="ul pb" href="gunluk.html">Günlük</a><p class="pa">Fuarlar, etkinlikler ve yenilikler.</p></div>
+    <div class="pg"><p class="pk">Mağazalarımız</p><a class="ul ps" href="magazalar.html">İstanbul — Etiler Flagship</a><p class="pa">Ebulula Mardin Cad. No: 13–15, Etiler</p><a class="ul ps" href="magazalar.html">Antalya — Kepez Yetkili Bayi</a><p class="pa">Gazi Bulvarı No: 421, Kepez</p></div>
+    <div class="pg"><p class="pk">İletişim</p><a class="ul ps" href="mailto:mutfak@decus.com.tr">mutfak@decus.com.tr</a><a class="ul ps" href="tel:+902123252000">0212 325 20 00</a><a class="ul ps" href="https://www.instagram.com/decuskitchen_tr/" target="_blank" rel="noopener">Instagram</a></div>
+    <div class="pg"><p class="pk">Dil</p><span class="lng"><b>TR</b> / <a class="ul" href="#en">EN</a></span></div>
+  </div>
+</div>
 <main class="wrap">
 <section class="ph" id="liste-baslik"><p class="k">Mekânlar</p><h1>Yaşanan mekânlar.</h1><p class="i">Bitmiş evlerden; mutfağın evin geri kalanıyla birlikte düşünüldüğü projeler.</p></section>
 <div id="liste" class="cards"></div>
@@ -213,6 +255,14 @@ document.getElementById('lbx').addEventListener('click',()=>d.close());
 d.addEventListener('click',e=>{if(e.target===d||e.target===im)d.close()});
 addEventListener('hashchange',show);show();
 }
+</script>
+<script id="hdxjs">
+(function(){const m=document.getElementById('pm'),b=document.querySelector('.hb');if(!m||!b)return;let last;
+function op(){last=document.activeElement;m.classList.add('on');m.setAttribute('aria-hidden','false');b.setAttribute('aria-expanded','true');document.documentElement.style.overflow='hidden';setTimeout(()=>m.querySelector('.pcl').focus(),50)}
+function cl(){m.classList.remove('on');m.setAttribute('aria-hidden','true');b.setAttribute('aria-expanded','false');document.documentElement.style.overflow='';if(last)last.focus()}
+b.addEventListener('click',op);m.querySelectorAll('[data-close]').forEach(e=>e.addEventListener('click',cl));
+m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{if(a.getAttribute('href').startsWith('#'))cl()}));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))cl()});})();
 </script>
 </body>
 </html>
