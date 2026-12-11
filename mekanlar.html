@@ -196,7 +196,7 @@ dialog#lb .lbs{position:relative;flex:1 1 auto;min-height:0;display:flex;align-i
 dialog#lb .lbs img{width:100%;height:100%;object-fit:contain;transition:opacity .35s ease}
 dialog#lb #lbp,dialog#lb #lbn{position:absolute;top:50%;transform:translateY(-50%);right:auto;font-size:28px;font-weight:200;padding:16px;letter-spacing:0}
 dialog#lb #lbp{left:8px}dialog#lb #lbn{right:8px;left:auto}
-dialog#lb #lbx{z-index:3}
+dialog#lb #lbx{z-index:3;font-size:22px;letter-spacing:0;padding:8px 10px;top:10px;right:12px}
 dialog#lb #lbc{z-index:3;position:absolute;left:24px;top:22px;color:#fff;font-size:12px;letter-spacing:.14em}
 dialog#lb .lbt{flex:0 0 auto;display:flex;gap:8px;justify-content:center;padding:12px 16px 20px;overflow-x:auto;scrollbar-width:none}
 dialog#lb .lbt button{position:static;padding:0;width:64px;height:64px;flex:0 0 auto;opacity:.45;transition:opacity .3s;cursor:pointer;text-shadow:none}
@@ -356,7 +356,7 @@ function gallery(p){G={p,i:0};const one=document.getElementById('one'),sl=[...on
  let x0=null;one.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});one.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(G.i+(dx<0?1:-1));x0=null});
  sl.forEach(b=>b.onclick=()=>openLb(+b.dataset.i));G.go=go}
 const d=document.getElementById('lb');
-d.innerHTML='<button type="button" id="lbx">Kapat ✕</button><span id="lbc"></span><div class="lbs"><button type="button" id="lbp" aria-label="Önceki">←</button><img id="lbi" alt=""><button type="button" id="lbn" aria-label="Sonraki">→</button></div><div class="lbt" id="lbt"></div>';
+d.innerHTML='<button type="button" id="lbx" aria-label="Kapat">✕</button><span id="lbc"></span><div class="lbs"><button type="button" id="lbp" aria-label="Önceki">←</button><img id="lbi" alt=""><button type="button" id="lbn" aria-label="Sonraki">→</button></div><div class="lbt" id="lbt"></div>';
 const im=document.getElementById('lbi'),lt=document.getElementById('lbt'),lc=document.getElementById('lbc');let LI=0;
 function lbGo(i){const n=G.p.img.length;LI=(i+n)%n;im.style.opacity=0;setTimeout(()=>{im.src=B(G.p.img[LI]);im.alt=G.p.alt;im.onload=()=>im.style.opacity=1;if(im.complete)im.style.opacity=1},150);lc.textContent=(LI+1)+' / '+n;[...lt.children].forEach((b,k)=>b.classList.toggle('on',k===LI));const t=lt.children[LI];if(t)t.scrollIntoView({block:'nearest',inline:'center'});if(G.go)G.go(LI)}
 function openLb(i){lt.innerHTML=G.p.img.map((m,k)=>`<button type="button" aria-label="Fotoğraf ${k+1}"><img src="${B(m)}" alt="" loading="lazy"></button>`).join('');[...lt.children].forEach((b,k)=>b.onclick=()=>lbGo(k));im.src=B(G.p.img[i]);im.style.opacity=1;try{d.showModal()}catch(e){}lbGo(i)}
@@ -384,7 +384,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))c
 /* sayfa gecisi: ic linklerde yumusak cikis */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;
  const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;if(u.pathname===location.pathname)return;
- e.preventDefault();u.searchParams.set('v','1797022655');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
+ e.preventDefault();u.searchParams.set('v','1797022752');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
 addEventListener('pageshow',e=>{if(e.persisted){H.classList.remove('pt-out','pt-in','pt-reveal','ld','ld-out')}});
 const go=()=>{try{sessionStorage.removeItem('dc-pt');sessionStorage.setItem('dc-seen','1')}catch(_){}
  if(H.classList.contains('ld')){setTimeout(()=>{H.classList.add('ld-out');setTimeout(()=>H.classList.remove('ld','ld-out'),600)},650)}
