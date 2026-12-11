@@ -188,6 +188,7 @@ html.dk .thm .t-l{font-weight:400;opacity:.6}
 .pnl .soc svg{width:20px;height:20px;display:block}
 @media (max-width:900px){.hb{top:14px}.hdi .dn{display:none!important}.pmx .pnl,.pmx .pbg{left:0}.pmx .pnl{padding-left:clamp(24px,5vw,96px)}.pnl .pgm{font-size:18px}}
 </style>
+<style id="mk2">.cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:clamp(40px,5vw,72px)!important}@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)!important}}.card .t{display:block;border-top:0!important;margin-top:16px;padding-top:0}.card.m img,.card .ph0{width:100%;aspect-ratio:4/5;box-sizing:border-box;display:flex}.card.m img{display:block}</style>
 <style id="mot">
 /* Hareket katmani: hicbir sey tak diye acilip kapanmasin */
 :root{--ez:cubic-bezier(.22,.7,.2,1)}
@@ -268,9 +269,9 @@ html.dk .ldr i{background:#fff}
   </div>
 </div>
 <main class="wrap">
-<section class="ph"><nav class="kn" aria-label="Koleksiyon"><a class="ul" href="mutfaklar.html" aria-current="page">Mutfaklar</a><a class="ul" href="banyolar.html">Banyolar</a><a class="ul" href="yasam-alanlari.html">Yaşam alanları</a><a class="ul" href="materyaller.html">Materyaller</a></nav><h1>Mutfaklar</h1><p class="i">Yedi model, tek bir anlayış: her biri mekânın karakterine göre seçilir ve ölçüye göre üretilir.</p></section>
+<section class="ph"><nav class="kn" aria-label="Koleksiyon"><a class="ul" href="mutfaklar.html" aria-current="page">Mutfaklar</a><a class="ul" href="materyaller.html">Materyaller</a></nav><h1>Mutfaklar</h1><p class="i">Yedi model, tek bir anlayış: her biri mekânın karakterine göre seçilir ve ölçüye göre üretilir.</p></section>
 </main>
-<div class="wrap"><div class="cards"><div class="card m"><img src="img/rimini-final.jpg" alt="Rimini mutfak modeli" loading="lazy" style="object-position:center 60%"><span class="t"><span>Rimini</span><span>01</span></span></div><div class="card m"><div class="ph0" aria-hidden="true"><span>Dante</span></div><span class="t"><span>Dante</span><span>02</span></span></div><div class="card m"><img src="img/zamansiz-roche.jpg" alt="Roche mutfak modeli" loading="lazy" style="object-position:35% center"><span class="t"><span>Roche</span><span>03</span></span></div><div class="card m"><div class="ph0" aria-hidden="true"><span>Menthe</span></div><span class="t"><span>Menthe</span><span>04</span></span></div><div class="card m"><div class="ph0" aria-hidden="true"><span>Techno</span></div><span class="t"><span>Techno</span><span>05</span></span></div><div class="card m"><div class="ph0" aria-hidden="true"><span>Obrix</span></div><span class="t"><span>Obrix</span><span>06</span></span></div><div class="card m"><div class="ph0" aria-hidden="true"><span>Neo Classic</span></div><span class="t"><span>Neo Classic</span><span>07</span></span></div></div></div>
+<div class="wrap"><div class="cards"><div class="card m"><img src="img/rimini-final.jpg" alt="Rimini mutfak modeli" loading="lazy" style="object-position:center 60%"><span class="t">Rimini</span></div><div class="card m"><div class="ph0" aria-hidden="true"><span>Dante</span></div><span class="t">Dante</span></div><div class="card m"><img src="img/zamansiz-roche.jpg" alt="Roche mutfak modeli" loading="lazy" style="object-position:35% center"><span class="t">Roche</span></div><div class="card m"><div class="ph0" aria-hidden="true"><span>Menthe</span></div><span class="t">Menthe</span></div><div class="card m"><div class="ph0" aria-hidden="true"><span>Techno</span></div><span class="t">Techno</span></div><div class="card m"><div class="ph0" aria-hidden="true"><span>Obrix</span></div><span class="t">Obrix</span></div><div class="card m"><div class="ph0" aria-hidden="true"><span>Neo Classic</span></div><span class="t">Neo Classic</span></div></div></div>
 <footer id="profesyoneller" class="inv" style="background: #000; color: #fff; border-top: 1px solid #fff;">
   <div style="max-width: 1440px; margin: 0 auto; padding: 96px clamp(24px, 5vw, 96px) 48px; box-sizing: border-box;">
     <div style="display: flex; gap: 64px; flex-wrap: wrap; justify-content: space-between;">
@@ -321,7 +322,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))c
 /* sayfa gecisi: ic linklerde yumusak cikis */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;
  const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;if(u.pathname===location.pathname)return;
- e.preventDefault();u.searchParams.set('v','1797014328');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
+ e.preventDefault();u.searchParams.set('v','1797016329');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
 addEventListener('pageshow',e=>{if(e.persisted){H.classList.remove('pt-out','pt-in','pt-reveal','ld','ld-out')}});
 const go=()=>{try{sessionStorage.removeItem('dc-pt');sessionStorage.setItem('dc-seen','1')}catch(_){}
  if(H.classList.contains('ld')){setTimeout(()=>{H.classList.add('ld-out');setTimeout(()=>H.classList.remove('ld','ld-out'),600)},650)}
