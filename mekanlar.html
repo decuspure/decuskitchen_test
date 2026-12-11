@@ -181,6 +181,7 @@ html.dk .thm .t-l{font-weight:400;opacity:.6}
 .pnl .soc svg{width:20px;height:20px;display:block}
 @media (max-width:900px){.hb{top:14px}.hdi .dn{display:none!important}.pmx .pnl,.pmx .pbg{left:0}.pmx .pnl{padding-left:clamp(24px,5vw,96px)}.pnl .pgm{font-size:18px}}
 </style>
+<style id="mk2">.cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:clamp(40px,5vw,72px)!important}@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)!important}}.card .t{display:block;border-top:0!important;margin-top:16px;padding-top:0}.card img{width:100%;aspect-ratio:4/5;object-fit:cover}</style>
 <style id="mot">
 /* Hareket katmani: hicbir sey tak diye acilip kapanmasin */
 :root{--ez:cubic-bezier(.22,.7,.2,1)}
@@ -313,7 +314,7 @@ const P=[
 ];
 P.forEach((p,i)=>{p.no=String(i+1).padStart(2,'0');p.konum=p.konum||'Konum';p.yil=p.yil||'Yıl'});
 const L=document.getElementById('liste'),D=document.getElementById('detay'),H=document.getElementById('liste-baslik');
-L.innerHTML=P.map(p=>`<a class="card" href="#${p.id}"><img src="${B(p.img[0])}" alt="${p.alt}" loading="lazy" style="object-position:${p.pos}"><span class="t"><span>${p.konum}, ${p.yil}</span><span>${p.no}</span></span></a>`).join('');
+L.innerHTML=P.map(p=>`<a class="card" href="#${p.id}"><img src="${B(p.img[0])}" alt="${p.alt}" loading="lazy" style="object-position:${p.pos}"><span class="t">${p.konum}, ${p.yil}</span></a>`).join('');
 function show(){
  const p=P.find(x=>x.id===location.hash.slice(1));
  if(!p){D.hidden=true;L.hidden=false;H.hidden=false;return}
@@ -355,7 +356,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))c
 /* sayfa gecisi: ic linklerde yumusak cikis */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;
  const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;if(u.pathname===location.pathname)return;
- e.preventDefault();u.searchParams.set('v','1797016329');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
+ e.preventDefault();u.searchParams.set('v','1797017082');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
 addEventListener('pageshow',e=>{if(e.persisted){H.classList.remove('pt-out','pt-in','pt-reveal','ld','ld-out')}});
 const go=()=>{try{sessionStorage.removeItem('dc-pt');sessionStorage.setItem('dc-seen','1')}catch(_){}
  if(H.classList.contains('ld')){setTimeout(()=>{H.classList.add('ld-out');setTimeout(()=>H.classList.remove('ld','ld-out'),600)},650)}
