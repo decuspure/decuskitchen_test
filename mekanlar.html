@@ -182,6 +182,28 @@ html.dk .thm .t-l{font-weight:400;opacity:.6}
 @media (max-width:900px){.hb{top:14px}.hdi .dn{display:none!important}.pmx .pnl,.pmx .pbg{left:0}.pmx .pnl{padding-left:clamp(24px,5vw,96px)}.pnl .pgm{font-size:18px}}
 </style>
 <style id="mk2">.cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:clamp(40px,5vw,72px)!important}@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)!important}}.card .t{display:block;border-top:0!important;margin-top:16px;padding-top:0}.card img{width:100%;aspect-ratio:4/5;object-fit:cover}</style>
+<style id="mk3">
+.info{border-bottom:0!important;padding:40px 0 8px!important;display:block!important}
+.sl{padding:40px 0 64px!important}
+.one{position:relative;height:min(78vh,820px);background:transparent}
+.one .s1{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}
+.one .s1.on{opacity:1;visibility:visible;transition-delay:0s}
+.one .s1 img{width:100%;height:100%;object-fit:contain;display:block}
+.nx{border-top:0!important}
+dialog#lb{display:none}
+dialog#lb[open]{display:flex;flex-direction:column}
+dialog#lb .lbs{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:56px 64px 16px}
+dialog#lb .lbs img{width:100%;height:100%;object-fit:contain;transition:opacity .35s ease}
+dialog#lb #lbp,dialog#lb #lbn{position:absolute;top:50%;transform:translateY(-50%);right:auto;font-size:28px;font-weight:200;padding:16px;letter-spacing:0}
+dialog#lb #lbp{left:8px}dialog#lb #lbn{right:8px;left:auto}
+dialog#lb #lbx{z-index:3}
+dialog#lb #lbc{z-index:3;position:absolute;left:24px;top:22px;color:#fff;font-size:12px;letter-spacing:.14em}
+dialog#lb .lbt{flex:0 0 auto;display:flex;gap:8px;justify-content:center;padding:12px 16px 20px;overflow-x:auto;scrollbar-width:none}
+dialog#lb .lbt button{position:static;padding:0;width:64px;height:64px;flex:0 0 auto;opacity:.45;transition:opacity .3s;cursor:pointer;text-shadow:none}
+dialog#lb .lbt button.on,dialog#lb .lbt button:hover{opacity:1}
+dialog#lb .lbt img{width:64px;height:64px;object-fit:cover}
+@media(max-width:700px){.one{height:62vh}dialog#lb .lbs{padding:56px 8px 8px}dialog#lb .lbt button,dialog#lb .lbt img{width:48px;height:48px}}
+</style>
 <style id="mot">
 /* Hareket katmani: hicbir sey tak diye acilip kapanmasin */
 :root{--ez:cubic-bezier(.22,.7,.2,1)}
@@ -320,23 +342,28 @@ function show(){
  const p=P.find(x=>x.id===location.hash.slice(1));
  if(!p){D.hidden=true;L.hidden=false;H.hidden=false;return}
  D.innerHTML=`<div class="bleed cover"><img src="${B(p.img[0])}" alt="${p.alt}" style="object-position:${p.pos}"><a class="back" href="#">← Tüm mekânlar</a></div>
- <div class="info"><div><h1>${p.konum}, ${p.yil}</h1><p>Proje açıklaması eklenecek.</p></div>
- <dl><div><dt>Konum</dt><dd>${p.konum}</dd></div><div><dt>Yıl</dt><dd>${p.yil}</dd></div><div><dt>Koleksiyon</dt><dd>${p.model||'—'}</dd></div><div><dt>Mekân</dt><dd>${p.mekan}</dd></div></dl></div>
+ <div class="info"><h1>${p.konum}, ${p.yil}</h1></div>
  <section class="sl" aria-label="Projenin fotoğrafları"><div class="slh"><span id="sc">1 / ${p.img.length}</span><span class="bt"><button type="button" id="sp" aria-label="Önceki fotoğraf">←</button><button type="button" id="sn" aria-label="Sonraki fotoğraf">→</button></span></div>
- <div class="bleed tr" id="tr" tabindex="0">${p.img.map(m=>`<div class="s"><button type="button" class="z" data-src="${B(m)}" aria-label="Büyüt"><img src="${B(m)}" alt="${p.alt}" loading="lazy"></button></div>`).join('')}</div></section>
+ <div class="one" id="one" tabindex="0">${p.img.map((m,i)=>`<button type="button" class="z s1${i?'':' on'}" data-i="${i}" aria-label="Büyüt"><img src="${B(m)}" alt="${p.alt}" loading="${i<2?'eager':'lazy'}"></button>`).join('')}</div></section>
  <div class="nx"><a class="ul" href="#">← Tüm mekânlar</a></div>`;
- L.hidden=true;H.hidden=true;D.hidden=false;window.scrollTo(0,0);bindZ();slider();
+ L.hidden=true;H.hidden=true;D.hidden=false;window.scrollTo(0,0);gallery(p);
 }
-function slider(){const t=document.getElementById('tr'),c=document.getElementById('sc'),sl=[...t.children];
- const cur=()=>{let k=0,m=1e9;sl.forEach((e,i)=>{const d=Math.abs(e.getBoundingClientRect().left-t.getBoundingClientRect().left-parseFloat(getComputedStyle(t).paddingLeft));if(d<m){m=d;k=i}});return k};
- const go=i=>{i=Math.max(0,Math.min(sl.length-1,i));t.scrollTo({left:sl[i].offsetLeft-sl[0].offsetLeft,behavior:'smooth'})};
- document.getElementById('sp').onclick=()=>go(cur()-1);document.getElementById('sn').onclick=()=>go(cur()+1);
- t.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}};
- t.onscroll=()=>{c.textContent=(cur()+1)+' / '+sl.length}}
-const d=document.getElementById('lb'),im=document.getElementById('lbi');
-function bindZ(){document.querySelectorAll('.z').forEach(b=>b.onclick=()=>{im.src=b.dataset.src;im.alt=b.querySelector('img').alt;try{d.showModal()}catch(e){}})}
+let G={p:null,i:0};
+function gallery(p){G={p,i:0};const one=document.getElementById('one'),sl=[...one.children],c=document.getElementById('sc');
+ const go=i=>{G.i=(i+sl.length)%sl.length;sl.forEach((e,k)=>e.classList.toggle('on',k===G.i));c.textContent=(G.i+1)+' / '+sl.length;const nx=sl[(G.i+1)%sl.length].querySelector('img');nx.loading='eager'};
+ document.getElementById('sp').onclick=()=>go(G.i-1);document.getElementById('sn').onclick=()=>go(G.i+1);
+ one.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();go(G.i+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(G.i-1)}};
+ let x0=null;one.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});one.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(G.i+(dx<0?1:-1));x0=null});
+ sl.forEach(b=>b.onclick=()=>openLb(+b.dataset.i));G.go=go}
+const d=document.getElementById('lb');
+d.innerHTML='<button type="button" id="lbx">Kapat ✕</button><span id="lbc"></span><div class="lbs"><button type="button" id="lbp" aria-label="Önceki">←</button><img id="lbi" alt=""><button type="button" id="lbn" aria-label="Sonraki">→</button></div><div class="lbt" id="lbt"></div>';
+const im=document.getElementById('lbi'),lt=document.getElementById('lbt'),lc=document.getElementById('lbc');let LI=0;
+function lbGo(i){const n=G.p.img.length;LI=(i+n)%n;im.style.opacity=0;setTimeout(()=>{im.src=B(G.p.img[LI]);im.alt=G.p.alt;im.onload=()=>im.style.opacity=1;if(im.complete)im.style.opacity=1},150);lc.textContent=(LI+1)+' / '+n;[...lt.children].forEach((b,k)=>b.classList.toggle('on',k===LI));const t=lt.children[LI];if(t)t.scrollIntoView({block:'nearest',inline:'center'});if(G.go)G.go(LI)}
+function openLb(i){lt.innerHTML=G.p.img.map((m,k)=>`<button type="button" aria-label="Fotoğraf ${k+1}"><img src="${B(m)}" alt="" loading="lazy"></button>`).join('');[...lt.children].forEach((b,k)=>b.onclick=()=>lbGo(k));im.src=B(G.p.img[i]);im.style.opacity=1;try{d.showModal()}catch(e){}lbGo(i)}
+document.getElementById('lbp').onclick=()=>lbGo(LI-1);document.getElementById('lbn').onclick=()=>lbGo(LI+1);
 document.getElementById('lbx').addEventListener('click',()=>window.MOT?MOT.closeDlg(d):d.close());
-d.addEventListener('click',e=>{if(e.target===d||e.target===im)(window.MOT?MOT.closeDlg(d):d.close())});
+d.addEventListener('keydown',e=>{if(e.key==='ArrowRight')lbGo(LI+1);if(e.key==='ArrowLeft')lbGo(LI-1)});
+d.addEventListener('click',e=>{if(e.target===d)(window.MOT?MOT.closeDlg(d):d.close())});
 addEventListener('hashchange',()=>window.MOT?MOT.swap(show):show());show();
 }
 </script>
@@ -357,7 +384,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))c
 /* sayfa gecisi: ic linklerde yumusak cikis */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;
  const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;if(u.pathname===location.pathname)return;
- e.preventDefault();u.searchParams.set('v','1797022043');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
+ e.preventDefault();u.searchParams.set('v','1797022655');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
 addEventListener('pageshow',e=>{if(e.persisted){H.classList.remove('pt-out','pt-in','pt-reveal','ld','ld-out')}});
 const go=()=>{try{sessionStorage.removeItem('dc-pt');sessionStorage.setItem('dc-seen','1')}catch(_){}
  if(H.classList.contains('ld')){setTimeout(()=>{H.classList.add('ld-out');setTimeout(()=>H.classList.remove('ld','ld-out'),600)},650)}
