@@ -184,11 +184,11 @@ html.dk .thm .t-l{font-weight:400;opacity:.6}
 @keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 :is(body>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(.cur):not(.curl):not(script):not(style):not(dialog):not(:has(#hd)),body>:has(#hd)>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(.cur):not(.curl):not(script):not(style):not(dialog)){animation:pgIn .8s var(--ez) both}
 .cur{position:fixed;inset:0;z-index:58;background:#000;display:flex;align-items:center;justify-content:center;transform:translateY(100%);pointer-events:none;visibility:hidden}
-.curl{position:fixed;left:0;top:0;z-index:59;opacity:0;pointer-events:none;display:block;width:auto;visibility:hidden;will-change:transform}
+.curl{position:fixed;left:0;top:0;z-index:59;opacity:0;mix-blend-mode:difference;pointer-events:none;display:block;width:auto;visibility:hidden;will-change:transform}
 html.pt-out .curl{visibility:visible}
 html.pt-merge #hd .lg{opacity:0;transition:opacity .12s linear}
 html:is(.pt-out,.pt-in,.pt-reveal) .cur{visibility:visible}
-html.pt-out .cur{transform:none;transition:transform .35s cubic-bezier(.7,0,.3,1)}
+html.pt-out .cur{transform:none;transition:transform .6s cubic-bezier(.65,0,.35,1)}
 html.pt-in .cur{transform:none}
 html.pt-reveal .cur{transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.3,1)}
 #top{overflow:hidden}
@@ -313,10 +313,10 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a|
  const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;if(u.pathname===location.pathname)return;
  e.preventDefault();if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}
  const li=document.querySelector('#hd .lg img'),cl=document.querySelector('.curl');
- if(li&&cl){const r=li.getBoundingClientRect(),dy=innerHeight-2*r.top-r.height;cl.style.cssText=`left:${r.left}px;top:${r.top}px;height:${r.height}px;transform:translateY(${dy}px);opacity:0;transition:none`;void cl.offsetWidth}
+ if(li&&cl){const r=li.getBoundingClientRect(),dy=innerHeight-2*r.top-r.height;cl.style.cssText=`left:${r.left}px;top:${r.top}px;height:${r.height}px;transform:translateY(${dy}px);opacity:1;transition:none`;void cl.offsetWidth}
  H.classList.add('pt-out');
- if(cl){setTimeout(()=>{cl.style.transition='opacity .25s ease';cl.style.opacity='1'},130);setTimeout(()=>{cl.style.transition='transform .5s cubic-bezier(.7,0,.2,1),opacity .25s ease';cl.style.transform='translateY(0)'},340);setTimeout(()=>H.classList.add('pt-merge'),720)}
- setTimeout(()=>{location.href=u.href},880)});
+ if(cl){cl.style.transition='transform .6s cubic-bezier(.65,0,.35,1)';cl.style.transform='translateY(0)';setTimeout(()=>H.classList.add('pt-merge'),540)}
+ setTimeout(()=>{location.href=u.href},640)});
 addEventListener('pageshow',e=>{if(e.persisted){H.classList.remove('pt-out','pt-merge','pt-in','pt-reveal','ld','ld-out');const cl=document.querySelector('.curl');if(cl)cl.style.cssText=''}});
 const go=()=>{try{sessionStorage.removeItem('dc-pt');sessionStorage.setItem('dc-seen','1')}catch(_){}
  if(H.classList.contains('ld')){setTimeout(()=>{H.classList.add('ld-out');setTimeout(()=>H.classList.remove('ld','ld-out'),600)},650)}
