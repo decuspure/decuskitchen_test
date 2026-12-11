@@ -118,8 +118,17 @@ body{overflow-x:clip}
 #hd.sub{position:sticky!important;background:#fff!important;border-bottom:0!important;box-shadow:0 1px 0 rgba(0,0,0,.12)}
 </style>
 <style id="hdx">
-#hd,#hd.sc,#hd.sub{position:fixed!important;top:0;left:0;right:0;z-index:60!important;background:transparent!important;box-shadow:none!important;border:0!important;color:#fff;mix-blend-mode:difference}
-#hd a{color:#fff}
+#hd,#hd.sc,#hd.sub{position:fixed!important;top:0;left:0;right:0;z-index:60!important;background:transparent!important;box-shadow:none!important;border:0!important;color:#000}
+#hd a{color:#000}
+#hd a,#hd .lg img{transition:color .5s ease,filter .5s ease}
+#hd .dn a{text-shadow:0 0 12px rgba(255,255,255,.55)}
+#hd .lg img{filter:drop-shadow(0 0 10px rgba(255,255,255,.45))}
+html.dk #hd,html.dk #hd a,html.dk .hb{color:#fff}
+html.dk #hd .dn a{text-shadow:0 0 12px rgba(0,0,0,.5)}
+html.dk #hd .lg img{filter:invert(1) drop-shadow(0 0 10px rgba(0,0,0,.45))}
+#hd{transition:opacity .4s ease}
+html:is(.pt-in,.pt-out) #hd{opacity:0;transition:opacity .2s ease}
+html.dk .hb{filter:drop-shadow(0 0 6px rgba(0,0,0,.6))}
 body:has(#hd.sub){padding-top:88px}
 .hbg{position:fixed;top:0;left:0;right:0;height:88px;z-index:54;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);opacity:0;pointer-events:none;transition:opacity .2s linear}
 .hdi{max-width:1440px;margin:0 auto;padding:0 calc(clamp(24px,5vw,96px) + 56px) 0 clamp(24px,5vw,96px);height:88px;display:flex;align-items:center;gap:40px;box-sizing:border-box}
@@ -131,7 +140,7 @@ body:has(#hd.sub){padding-top:88px}
 html.menu-on .hdi .dn,html.nav-off .hdi .dn{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s .45s}
 .ddm a:nth-child(5){transition-delay:.2s}
 /* 3 cizgi: esit cizgiler, acilinca orta kaybolur, ust-alt donerek capraz olur */
-.hb{position:fixed;top:22px;right:clamp(14px,2vw,32px);z-index:100;appearance:none;background:none;border:0;padding:0;width:44px;height:44px;cursor:pointer;color:#fff;mix-blend-mode:difference}
+.hb{position:fixed;top:22px;right:clamp(14px,2vw,32px);z-index:100;appearance:none;background:none;border:0;padding:0;width:44px;height:44px;cursor:pointer;color:#000;filter:drop-shadow(0 0 6px rgba(255,255,255,.6))}
 .hb i,.hb i::before,.hb i::after{position:absolute;left:50%;width:22px;height:1.5px;margin-left:-11px;background:currentColor}
 .hb i{top:50%;margin-top:-.75px;transition:background-color .2s .3s}
 .hb i::before,.hb i::after{content:"";left:0;margin-left:0;transition:top .3s cubic-bezier(.4,0,.2,1) .3s,transform .3s cubic-bezier(.4,0,.2,1) 0s}
@@ -231,7 +240,7 @@ html.dk .ldr i{background:#fff}
 <!-- HEADER -->
 <header id="hd" class="sub">
   <div class="hdi">
-    <a class="lg" href="index.html" aria-label="DECUS Kitchen ana sayfa"><img src="img/decus-logo-white.svg" alt="DECUS"></a>
+    <a class="lg" href="index.html" aria-label="DECUS Kitchen ana sayfa"><img src="img/decus-logo.svg" alt="DECUS"></a>
     <nav class="dn" aria-label="Ana menü">
       <a class="ul" href="decus.html">Decus</a>
       <a class="ul" href="mutfaklar.html">Koleksiyon</a>
@@ -346,7 +355,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))c
 /* sayfa gecisi: ic linklerde yumusak cikis */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;
  const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;if(u.pathname===location.pathname)return;
- e.preventDefault();u.searchParams.set('v','1796988479');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
+ e.preventDefault();u.searchParams.set('v','1797014328');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
 addEventListener('pageshow',e=>{if(e.persisted){H.classList.remove('pt-out','pt-in','pt-reveal','ld','ld-out')}});
 const go=()=>{try{sessionStorage.removeItem('dc-pt');sessionStorage.setItem('dc-seen','1')}catch(_){}
  if(H.classList.contains('ld')){setTimeout(()=>{H.classList.add('ld-out');setTimeout(()=>H.classList.remove('ld','ld-out'),600)},650)}
