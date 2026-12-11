@@ -190,7 +190,7 @@ html.dk .thm .t-l{font-weight:400;opacity:.6}
 .one .s1.on{opacity:1;visibility:visible;transition-delay:0s}
 .one .s1 img{width:100%;height:100%;object-fit:contain;display:block}
 .nx{border-top:0!important}
-dialog#lb{display:none}
+dialog#lb{display:none;outline:none}
 dialog#lb[open]{display:flex;flex-direction:column}
 dialog#lb .lbs{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:56px 64px 16px}
 dialog#lb .lbs img{width:100%;height:100%;object-fit:contain;transition:opacity .35s ease}
@@ -359,7 +359,7 @@ const d=document.getElementById('lb');
 d.innerHTML='<button type="button" id="lbx" aria-label="Kapat">✕</button><span id="lbc"></span><div class="lbs"><button type="button" id="lbp" aria-label="Önceki">←</button><img id="lbi" alt=""><button type="button" id="lbn" aria-label="Sonraki">→</button></div><div class="lbt" id="lbt"></div>';
 const im=document.getElementById('lbi'),lt=document.getElementById('lbt'),lc=document.getElementById('lbc');let LI=0;
 function lbGo(i){const n=G.p.img.length;LI=(i+n)%n;im.style.opacity=0;setTimeout(()=>{im.src=B(G.p.img[LI]);im.alt=G.p.alt;im.onload=()=>im.style.opacity=1;if(im.complete)im.style.opacity=1},150);lc.textContent=(LI+1)+' / '+n;[...lt.children].forEach((b,k)=>b.classList.toggle('on',k===LI));const t=lt.children[LI];if(t)t.scrollIntoView({block:'nearest',inline:'center'});if(G.go)G.go(LI)}
-function openLb(i){lt.innerHTML=G.p.img.map((m,k)=>`<button type="button" aria-label="Fotoğraf ${k+1}"><img src="${B(m)}" alt="" loading="lazy"></button>`).join('');[...lt.children].forEach((b,k)=>b.onclick=()=>lbGo(k));im.src=B(G.p.img[i]);im.style.opacity=1;try{d.showModal()}catch(e){}lbGo(i)}
+function openLb(i){lt.innerHTML=G.p.img.map((m,k)=>`<button type="button" aria-label="Fotoğraf ${k+1}"><img src="${B(m)}" alt="" loading="lazy"></button>`).join('');[...lt.children].forEach((b,k)=>b.onclick=()=>lbGo(k));im.src=B(G.p.img[i]);im.style.opacity=1;try{d.showModal();d.tabIndex=-1;d.focus({preventScroll:true})}catch(e){}lbGo(i)}
 document.getElementById('lbp').onclick=()=>lbGo(LI-1);document.getElementById('lbn').onclick=()=>lbGo(LI+1);
 document.getElementById('lbx').addEventListener('click',()=>window.MOT?MOT.closeDlg(d):d.close());
 d.addEventListener('keydown',e=>{if(e.key==='ArrowRight')lbGo(LI+1);if(e.key==='ArrowLeft')lbGo(LI-1)});
@@ -384,7 +384,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))c
 /* sayfa gecisi: ic linklerde yumusak cikis */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;
  const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;if(u.pathname===location.pathname)return;
- e.preventDefault();u.searchParams.set('v','1797022752');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
+ e.preventDefault();u.searchParams.set('v','1797022775');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
 addEventListener('pageshow',e=>{if(e.persisted){H.classList.remove('pt-out','pt-in','pt-reveal','ld','ld-out')}});
 const go=()=>{try{sessionStorage.removeItem('dc-pt');sessionStorage.setItem('dc-seen','1')}catch(_){}
  if(H.classList.contains('ld')){setTimeout(()=>{H.classList.add('ld-out');setTimeout(()=>H.classList.remove('ld','ld-out'),600)},650)}
