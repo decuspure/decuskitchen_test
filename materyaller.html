@@ -188,18 +188,17 @@ html.dk .thm .t-l{font-weight:400;opacity:.6}
 /* Hareket katmani: hicbir sey tak diye acilip kapanmasin */
 :root{--ez:cubic-bezier(.22,.7,.2,1)}
 @keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-:is(body>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(.cur):not(script):not(style):not(dialog):not(:has(#hd)),body>:has(#hd)>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(.cur):not(script):not(style):not(dialog)){animation:pgIn .8s var(--ez) both}
+:is(body>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(.cur):not(.curl):not(script):not(style):not(dialog):not(:has(#hd)),body>:has(#hd)>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(.cur):not(.curl):not(script):not(style):not(dialog)){animation:pgIn .8s var(--ez) both}
 .cur{position:fixed;inset:0;z-index:58;background:#000;display:flex;align-items:center;justify-content:center;transform:translateY(100%);pointer-events:none;visibility:hidden}
-.cur img{height:26px;width:auto;opacity:0;transition:opacity .3s ease}
+.curl{position:fixed;left:0;top:0;z-index:59;opacity:0;pointer-events:none;display:block;width:auto;visibility:hidden;will-change:transform}
+html.pt-out .curl{visibility:visible}
+html.pt-merge #hd .lg{opacity:0;transition:opacity .12s linear}
 html:is(.pt-out,.pt-in,.pt-reveal) .cur{visibility:visible}
 html.pt-out .cur{transform:none;transition:transform .35s cubic-bezier(.7,0,.3,1)}
-html.pt-out .cur img{opacity:1;transition-delay:.15s}
 html.pt-in .cur{transform:none}
-html.pt-in .cur img{opacity:1;transition:none}
 html.pt-reveal .cur{transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.3,1)}
-html.pt-reveal .cur img{opacity:0;transition:opacity .2s ease}
 #top{overflow:hidden}
-html:is(.ld,.pt-in) :is(body>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(.cur):not(script):not(style):not(dialog):not(:has(#hd)),body>:has(#hd)>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(.cur):not(script):not(style):not(dialog)){animation-play-state:paused}
+html:is(.ld,.pt-in) :is(body>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(.cur):not(.curl):not(script):not(style):not(dialog):not(:has(#hd)),body>:has(#hd)>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(.cur):not(.curl):not(script):not(style):not(dialog)){animation-play-state:paused}
 .ldr{display:none}
 html.ld .ldr{display:flex;position:fixed;inset:0;z-index:300;background:#fff;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:transform .55s cubic-bezier(.7,0,.3,1)}
 .ldr img{height:34px;width:auto;display:block;clip-path:inset(0 100% 0 0);animation:ldDraw .45s cubic-bezier(.65,0,.35,1) .05s forwards}
@@ -223,9 +222,9 @@ dialog.closing::backdrop{animation:bdOut .38s ease both}
 @keyframes bdOut{from{opacity:1}to{opacity:0}}
 /* koyu mod */
 html.dk body,html.dk body>:has(#hd){background:#000!important}
-html.dk :is(body>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(.cur):not(script):not(style):not(dialog):not(:has(#hd)),body>:has(#hd)>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(.cur):not(script):not(style):not(dialog)):not(#top):not(.inv):not(footer){filter:invert(1) hue-rotate(180deg)}
-html.dk :is(body>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(.cur):not(script):not(style):not(dialog):not(:has(#hd)),body>:has(#hd)>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(.cur):not(script):not(style):not(dialog)):not(#top):not(.inv):not(footer) :is(img,video,iframe,picture,canvas){filter:invert(1) hue-rotate(180deg)}
-html.thx :is(body>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(.cur):not(script):not(style):not(dialog):not(:has(#hd)),body>:has(#hd)>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(.cur):not(script):not(style):not(dialog)):not(#top):not(.inv):not(footer),html.thx body,html.thx .hbg,html.thx .pbg{transition:filter .6s ease,background-color .6s ease}
+html.dk :is(body>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(.cur):not(.curl):not(script):not(style):not(dialog):not(:has(#hd)),body>:has(#hd)>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(.cur):not(.curl):not(script):not(style):not(dialog)):not(#top):not(.inv):not(footer){filter:invert(1) hue-rotate(180deg)}
+html.dk :is(body>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(.cur):not(.curl):not(script):not(style):not(dialog):not(:has(#hd)),body>:has(#hd)>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(.cur):not(.curl):not(script):not(style):not(dialog)):not(#top):not(.inv):not(footer) :is(img,video,iframe,picture,canvas){filter:invert(1) hue-rotate(180deg)}
+html.thx :is(body>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(.cur):not(.curl):not(script):not(style):not(dialog):not(:has(#hd)),body>:has(#hd)>*:not(#hd):not(.hb):not(.hbg):not(.pmx):not(.ldr):not(.cur):not(.curl):not(script):not(style):not(dialog)):not(#top):not(.inv):not(footer),html.thx body,html.thx .hbg,html.thx .pbg{transition:filter .6s ease,background-color .6s ease}
 html.dk .hbg{background:rgba(10,10,10,.7)}
 html.dk .pmx .pbg{background:rgba(10,10,10,.55)}
 html.dk .pnl,html.dk .pnl a,html.dk .pnl .soc a,html.dk .thm{color:#f2f2f2}
@@ -238,7 +237,8 @@ html.dk .ldr i{background:#fff}
 </head>
 <body>
 <div class="ldr" aria-hidden="true"><img src="img/decus-logo.svg" alt=""><i></i></div>
-<div class="cur" aria-hidden="true"><img src="img/decus-logo-white.svg" alt=""></div>
+<div class="cur" aria-hidden="true"></div>
+<img class="curl" src="img/decus-logo-white.svg" alt="" aria-hidden="true">
 <div style="position: relative; font-family: 'Commissioner', system-ui, sans-serif; font-variation-settings: 'FLAR' 100; font-weight: 300; color: #000; background: #fff; width: 100%;">
 <!-- HEADER -->
 <header id="hd" class="sub">
@@ -317,8 +317,13 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))c
 /* sayfa gecisi: ic linklerde yumusak cikis */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;
  const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;if(u.pathname===location.pathname)return;
- e.preventDefault();if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
-addEventListener('pageshow',e=>{if(e.persisted){H.classList.remove('pt-out','pt-in','pt-reveal','ld','ld-out')}});
+ e.preventDefault();if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}
+ const li=document.querySelector('#hd .lg img'),cl=document.querySelector('.curl');
+ if(li&&cl){const r=li.getBoundingClientRect(),dy=innerHeight-2*r.top-r.height;cl.style.cssText=`left:${r.left}px;top:${r.top}px;height:${r.height}px;transform:translateY(${dy}px);opacity:0;transition:none`;void cl.offsetWidth}
+ H.classList.add('pt-out');
+ if(cl){setTimeout(()=>{cl.style.transition='opacity .25s ease';cl.style.opacity='1'},130);setTimeout(()=>{cl.style.transition='transform .5s cubic-bezier(.7,0,.2,1),opacity .25s ease';cl.style.transform='translateY(0)'},340);setTimeout(()=>H.classList.add('pt-merge'),720)}
+ setTimeout(()=>{location.href=u.href},880)});
+addEventListener('pageshow',e=>{if(e.persisted){H.classList.remove('pt-out','pt-merge','pt-in','pt-reveal','ld','ld-out');const cl=document.querySelector('.curl');if(cl)cl.style.cssText=''}});
 const go=()=>{try{sessionStorage.removeItem('dc-pt');sessionStorage.setItem('dc-seen','1')}catch(_){}
  if(H.classList.contains('ld')){setTimeout(()=>{H.classList.add('ld-out');setTimeout(()=>H.classList.remove('ld','ld-out'),600)},650)}
  else if(H.classList.contains('pt-in')){setTimeout(()=>{H.classList.add('pt-reveal');H.classList.remove('pt-in');setTimeout(()=>H.classList.remove('pt-reveal'),550)},40)}};
