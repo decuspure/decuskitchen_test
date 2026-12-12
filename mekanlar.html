@@ -326,7 +326,7 @@ html.dk .ldr i{background:#fff}
 {
 const B=p=>p;
 const P=[
- {id:'proje-8',img:['img/istanbul-2025-01.jpg','img/istanbul-2025-02.jpg','img/istanbul-2025-03.jpg','img/istanbul-2025-05.jpg','img/istanbul-2025-06.jpg','img/istanbul-2025-07.jpg','img/istanbul-2025-08.jpg','img/istanbul-2025-09.jpg','img/istanbul-2025-10.jpg','img/istanbul-2025-11.jpg'],pos:'center 55%',alt:'İstanbul, 2025 projesi: bahçeye inen döner merdiven, mutfak ve yaşam alanları',model:'',mekan:'Mutfak ve yaşam alanları',konum:'İstanbul',yil:'2025'},
+ {id:'proje-8',img:['img/istanbul-2025-01.jpg','img/istanbul-2025-02.jpg','img/istanbul-2025-03.jpg','img/istanbul-2025-05.jpg','img/istanbul-2025-06.jpg','img/istanbul-2025-07.jpg','img/istanbul-2025-08.jpg','img/istanbul-2025-09.jpg','img/istanbul-2025-10.jpg','img/istanbul-2025-11.jpg','img/istanbul-2025-12.jpg','img/istanbul-2025-13.jpg','img/istanbul-2025-14.jpg','img/istanbul-2025-15.jpg'],pos:'center 55%',alt:'İstanbul, 2025 projesi: bahçeye inen döner merdiven, mutfak ve yaşam alanları',model:'',mekan:'Mutfak ve yaşam alanları',konum:'İstanbul',yil:'2025'},
  {id:'proje-1',img:['img/giris-h1.jpg'],pos:'40% center',alt:'Ceviz boy dolaplar, siyah mermer ada ve ışıklı ahşap merdivenli yaşam alanı',model:'',mekan:'Mutfak ve yaşam alanı'},
  {id:'proje-2',img:['img/rimini-final.jpg'],pos:'center 60%',alt:'Ceviz dolaplar ve traverten adalı mutfak',model:'Rimini',mekan:'Mutfak'},
  {id:'proje-3',img:['img/giris-h2.jpg'],pos:'center 45%',alt:'Koyu ahşap kaplı duvar, açık renk boy dolaplar ve yemek alanı',model:'',mekan:'Mutfak ve yemek alanı'},
@@ -384,7 +384,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))c
 /* sayfa gecisi: ic linklerde yumusak cikis */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;
  const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;if(u.pathname===location.pathname)return;
- e.preventDefault();u.searchParams.set('v','1797072344');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
+ e.preventDefault();u.searchParams.set('v','1797073527');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
 addEventListener('pageshow',e=>{if(e.persisted){H.classList.remove('pt-out','pt-in','pt-reveal','ld','ld-out')}});
 const go=()=>{try{sessionStorage.removeItem('dc-pt');sessionStorage.setItem('dc-seen','1')}catch(_){}
  if(H.classList.contains('ld')){setTimeout(()=>{H.classList.add('ld-out');setTimeout(()=>H.classList.remove('ld','ld-out'),600)},650)}
