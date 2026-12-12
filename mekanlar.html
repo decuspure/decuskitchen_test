@@ -326,18 +326,18 @@ html.dk .ldr i{background:#fff}
 {
 const B=p=>p;
 const P=[
- {id:'proje-11',img:['img/bodrum-2025-01.jpg','img/bodrum-2025-02.jpg','img/bodrum-2025-03.jpg','img/bodrum-2025-04.jpg','img/bodrum-2025-05.jpg','img/bodrum-2025-06.jpg','img/bodrum-2025-07.jpg','img/bodrum-2025-08.jpg'],pos:'center 55%',alt:'Bodrum, 2025 projesi: meşe kaplamalı mutfak, ada ve yaşam alanı',model:'',mekan:'Mutfak ve yaşam alanı',konum:'Bodrum',yil:'2025'},
+ {id:'proje-11',cover:'img/bodrum-2025-06.jpg',img:['img/bodrum-2025-01.jpg','img/bodrum-2025-08.jpg','img/bodrum-2025-03.jpg','img/bodrum-2025-02.jpg','img/bodrum-2025-05.jpg','img/bodrum-2025-06.jpg','img/bodrum-2025-04.jpg','img/bodrum-2025-07.jpg'],pos:'center 50%',alt:'Bodrum, 2025 projesi: meşe kaplamalı mutfak, ada ve yaşam alanı',model:'',mekan:'Mutfak ve yaşam alanı',konum:'Bodrum',yil:'2025'},
  {id:'proje-10',img:['img/etiler-2026-06.jpg','img/etiler-2026-04.jpg','img/etiler-2026-01.jpg','img/etiler-2026-02.jpg','img/etiler-2026-03.jpg','img/etiler-2026-05.jpg','img/etiler-2026-07.jpg','img/etiler-2026-08.jpg'],pos:'center 50%',alt:'Etiler, 2026 projesi: ceviz kaplamalı duvar, merdiven ve yaşam alanı; siyah mermer adalı mutfak',model:'',mekan:'Mutfak ve yaşam alanı',konum:'Etiler',yil:'2026'},
  {id:'proje-9',img:['img/zekeriyakoy-2025-01.jpg','img/zekeriyakoy-2025-04.jpg','img/zekeriyakoy-2025-06.jpg','img/zekeriyakoy-2025-07.jpg','img/zekeriyakoy-2025-05.jpg','img/zekeriyakoy-2025-08.jpg','img/zekeriyakoy-2025-02.jpg','img/zekeriyakoy-2025-03.jpg'],pos:'center 40%',alt:'Zekeriyaköy, 2025 projesi: bahçe, ahşap kaplamalı mutfak ve banyo',model:'',mekan:'Mutfak, banyo ve bahçe',konum:'Zekeriyaköy',yil:'2025'},
  {id:'proje-8',img:['img/istanbul-2025-01.jpg','img/istanbul-2025-02.jpg','img/istanbul-2025-03.jpg','img/istanbul-2025-05.jpg','img/istanbul-2025-06.jpg','img/istanbul-2025-07.jpg','img/istanbul-2025-08.jpg','img/istanbul-2025-09.jpg','img/istanbul-2025-10.jpg','img/istanbul-2025-11.jpg','img/istanbul-2025-12.jpg','img/istanbul-2025-13.jpg','img/istanbul-2025-14.jpg','img/istanbul-2025-15.jpg'],pos:'center 55%',alt:'İstanbul, 2025 projesi: bahçeye inen döner merdiven, mutfak ve yaşam alanları',model:'',mekan:'Mutfak ve yaşam alanları',konum:'İstanbul',yil:'2025'},
 ];
 P.forEach((p,i)=>{p.no=String(i+1).padStart(2,'0');p.konum=p.konum||'Konum';p.yil=p.yil||'Yıl'});
 const L=document.getElementById('liste'),D=document.getElementById('detay'),H=document.getElementById('liste-baslik');
-L.innerHTML=P.map(p=>`<a class="card" href="#${p.id}"><img src="${B(p.img[0])}" alt="${p.alt}" loading="lazy" style="object-position:${p.pos}"><span class="t">${p.konum}, ${p.yil}</span></a>`).join('');
+L.innerHTML=P.map(p=>`<a class="card" href="#${p.id}"><img src="${B(p.cover||p.img[0])}" alt="${p.alt}" loading="lazy" style="object-position:${p.pos}"><span class="t">${p.konum}, ${p.yil}</span></a>`).join('');
 function show(){
  const p=P.find(x=>x.id===location.hash.slice(1));
  if(!p){D.hidden=true;L.hidden=false;H.hidden=false;return}
- D.innerHTML=`<div class="bleed cover"><img src="${B(p.img[0])}" alt="${p.alt}" style="object-position:${p.pos}"><a class="back" href="#">← Tüm mekânlar</a></div>
+ D.innerHTML=`<div class="bleed cover"><img src="${B(p.cover||p.img[0])}" alt="${p.alt}" style="object-position:${p.pos}"><a class="back" href="#">← Tüm mekânlar</a></div>
  <div class="info"><h1>${p.konum}, ${p.yil}</h1></div>
  <section class="sl" aria-label="Projenin fotoğrafları"><div class="slh"><span id="sc">1 / ${p.img.length}</span><span class="bt"><button type="button" id="sp" aria-label="Önceki fotoğraf">←</button><button type="button" id="sn" aria-label="Sonraki fotoğraf">→</button></span></div>
  <div class="one" id="one" tabindex="0">${p.img.map((m,i)=>`<button type="button" class="z s1${i?'':' on'}" data-i="${i}" aria-label="Büyüt"><img src="${B(m)}" alt="${p.alt}" loading="${i<2?'eager':'lazy'}"></button>`).join('')}</div></section>
@@ -380,7 +380,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))c
 /* sayfa gecisi: ic linklerde yumusak cikis */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;
  const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;if(u.pathname===location.pathname)return;
- e.preventDefault();u.searchParams.set('v','1797099562');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
+ e.preventDefault();u.searchParams.set('v','1797100174');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
 addEventListener('pageshow',e=>{if(e.persisted){H.classList.remove('pt-out','pt-in','pt-reveal','ld','ld-out')}});
 const go=()=>{try{sessionStorage.removeItem('dc-pt');sessionStorage.setItem('dc-seen','1')}catch(_){}
  if(H.classList.contains('ld')){setTimeout(()=>{H.classList.add('ld-out');setTimeout(()=>H.classList.remove('ld','ld-out'),600)},650)}
