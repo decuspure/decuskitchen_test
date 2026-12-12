@@ -331,6 +331,7 @@ const P=[
  {id:'proje-11',cover:'img/bodrum-2025-06.jpg',img:['img/bodrum-2025-01.jpg','img/bodrum-2025-08.jpg','img/bodrum-2025-03.jpg','img/bodrum-2025-02.jpg','img/bodrum-2025-05.jpg','img/bodrum-2025-06.jpg','img/bodrum-2025-04.jpg','img/bodrum-2025-07.jpg'],pos:'center 50%',alt:'Bodrum, 2025 projesi: meşe kaplamalı mutfak, ada ve yaşam alanı',model:'',mekan:'Mutfak ve yaşam alanı',konum:'Bodrum',yil:'2025'},
  {id:'proje-12',cover:'img/antalya-2024-02.jpg',img:['img/antalya-2024-04.jpg','img/antalya-2024-07.jpg','img/antalya-2024-02.jpg','img/antalya-2024-01.jpg','img/antalya-2024-09.jpg','img/antalya-2024-06.jpg','img/antalya-2024-05.jpg','img/antalya-2024-03.jpg','img/antalya-2024-08.jpg'],pos:'center 40%',alt:'Antalya, 2024 projesi: cam serada siyah dolaplı, çelik çerçeveli kapaklar ve siyah seramik tezgâhlı mutfak',model:'',mekan:'Kış bahçesi mutfağı',konum:'Antalya',yil:'2024'},
  {id:'proje-13',img:['img/istanbul-2026-01.jpg','img/istanbul-2026-02.jpg'],pos:'center 50%',alt:'İstanbul, 2026 projesi: koyu ahşap dolaplar, traverten görünümlü tezgâh, tezgâh arası ve açık raf',model:'',mekan:'Mutfak',konum:'İstanbul',yil:'2026'},
+ {id:'proje-14',cover:'img/antalya-2026-02.jpg',img:['img/antalya-2026-01.jpg','img/antalya-2026-02.jpg','img/antalya-2026-03.jpg','img/antalya-2026-04.jpg'],pos:'center 50%',alt:'Antalya, 2026 projesi: ışıklı raflı bar duvarı, mermer tezgâhlı bar ve ada, beyaz boy dolaplı mutfak',model:'',mekan:'Mutfak ve bar',konum:'Antalya',yil:'2026'},
 ];
 P.forEach((p,i)=>{p.no=String(i+1).padStart(2,'0');p.konum=p.konum||'Konum';p.yil=p.yil||'Yıl'});
 const L=document.getElementById('liste'),D=document.getElementById('detay'),H=document.getElementById('liste-baslik');
@@ -381,7 +382,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))c
 /* sayfa gecisi: ic linklerde yumusak cikis */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;
  const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;if(u.pathname===location.pathname)return;
- e.preventDefault();u.searchParams.set('v','1797107479');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
+ e.preventDefault();u.searchParams.set('v','1797108008');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
 addEventListener('pageshow',e=>{if(e.persisted){H.classList.remove('pt-out','pt-in','pt-reveal','ld','ld-out')}});
 const go=()=>{try{sessionStorage.removeItem('dc-pt');sessionStorage.setItem('dc-seen','1')}catch(_){}
  if(H.classList.contains('ld')){setTimeout(()=>{H.classList.add('ld-out');setTimeout(()=>H.classList.remove('ld','ld-out'),600)},650)}
