@@ -74,9 +74,6 @@ img{max-width:100%}
 #hd{position:fixed!important;top:0;left:0;right:0;z-index:60!important;transition:background-color .35s ease,box-shadow .35s ease}
 #hd.sc{background:#fff!important;box-shadow:0 1px 0 rgba(0,0,0,.12)}
 #hd.sub{position:sticky!important;background:#fff!important;border-bottom:0!important;box-shadow:0 1px 0 rgba(0,0,0,.12)}
-.gstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
-@media(max-width:900px){.gstrip{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.gstrip{grid-template-columns:minmax(0,1fr)}}
 .gf{display:flex;gap:28px;flex-wrap:wrap;margin:0 0 40px}
 .gf button{font:inherit;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;border:0;background:none;padding:6px 0;cursor:pointer;color:#000;opacity:.45;transition:opacity .3s}
 .gf button[aria-pressed=true],.gf button:hover{opacity:1}
@@ -230,7 +227,7 @@ html.dk .ldr i{background:#fff}
   <div class="pbg" data-close></div>
   <div class="pnl" role="dialog" aria-modal="true" aria-label="Menü">
     <div class="pln"></div>
-    <nav class="pgm" aria-label="Menü"><a class="ul" href="decus.html">Decus</a><a class="ul" href="mutfaklar.html">Koleksiyon</a><a class="ul" href="mekanlar.html">Mekânlar</a><a class="ul" href="magazalar.html">Mağazalar</a><a class="ul" href="gunluk.html">Günlük</a><a class="ul" href="iletisim.html">İletişim</a></nav>
+    <nav class="pgm" aria-label="Menü"><a class="ul" href="decus.html">Decus</a><a class="ul" href="mutfaklar.html">Koleksiyon</a><a class="ul" href="mekanlar.html">Mekânlar</a><a class="ul" href="magazalar.html">Mağazalar</a><a class="ul" href="iletisim.html">İletişim</a></nav>
     <div class="pend"><span class="soc"><a href="#facebook" data-sosyal="facebook" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5H16l.4-3H13.5V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg></a><a href="https://www.instagram.com/decuskitchen_tr/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a><a href="#youtube" data-sosyal="youtube" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></a></span><span class="pr"><button class="thm" type="button" aria-label="Koyu mod" aria-pressed="false"><span class="t-l">Açık</span> / <span class="t-d">Koyu</span></button><span><b style="font-weight:500">TR</b> / <a class="ul" href="#en">EN</a></span></span></div>
   </div>
 </div>
@@ -264,17 +261,6 @@ html.dk .ldr i{background:#fff}
     </div>
 
     <div class="msl" id="msl" aria-label="Seçilmiş mekânlar"><a class="mc" href="mekanlar.html#proje-8"><img src="img/istanbul-2025-01.jpg" alt="İstanbul, 2025 projesi: bahçeye inen döner merdiven, mutfak ve yaşam alanları" loading="lazy" style="object-position:center 55%"><h3>İstanbul, 2025</h3></a><a class="mc" href="mekanlar.html#proje-9"><img src="img/zekeriyakoy-2025-01.jpg" alt="Zekeriyaköy, 2025 projesi: bahçe, ahşap kaplamalı mutfak ve banyo" loading="lazy" style="object-position:center 40%"><h3>Zekeriyaköy, 2025</h3></a></div>
-  </div>
-</section>
-
-<!-- 5 MADE -->
-<section id="gunluk" hidden>
-  <div style="max-width: 1440px; margin: 0 auto; padding: 0 clamp(24px, 5vw, 96px) 200px; box-sizing: border-box;">
-    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: 56px;">
-      <h2 style="margin: 0; font-size: clamp(32px, 3.6vw, 56px); line-height: 1; font-weight: 200; letter-spacing: -0.02em;">Günlük</h2>
-      <a class="ul" href="gunluk.html" style="font-size: 13px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;">Tüm yazılar →</a>
-    </div>
-    <div class="gstrip" id="gstrip"></div>
   </div>
 </section>
 
@@ -345,12 +331,6 @@ const u=()=>{p.disabled=s.scrollLeft<4;n.disabled=s.scrollLeft+s.clientWidth>=s.
 <script>
 {const h=document.getElementById('hd');if(h&&!h.classList.contains('sub')){const f=()=>h.classList.toggle('sc',scrollY>40);addEventListener('scroll',f,{passive:true});f()}}
 </script>
-<script src="gunluk.js?v=20261210"></script>
-<script>
-{const P=(window.GUNLUK||[]).slice().sort((a,b)=>b.tarih.localeCompare(a.tarih)).slice(0,3),S=document.getElementById('gunluk');
-if(S&&P.length){const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];const tr=t=>{const[y,m,d]=t.split('-').map(Number);return d+' '+AY[m-1]+' '+y};
-document.getElementById('gstrip').innerHTML=P.map(p=>`<a class="gc" href="gunluk.html#${esc(p.id)}"><img src="${esc(p.kapak)}" alt="${esc(p.baslik)}" loading="lazy"><span class="m"><span>${esc(p.tur)}</span><span>${tr(p.tarih)}</span></span><h3>${esc(p.baslik)}</h3></a>`).join('');S.hidden=false}}
-</script>
 <script id="hdxjs">
 (function(){const g=document.querySelector('.hbg');if(!g)return;let q=0;const f=()=>{q=0;const k=Math.max(0,Math.min(1,scrollY/320));g.style.opacity=(k*k*(3-2*k)).toFixed(3);document.documentElement.classList.toggle('nav-off',scrollY>80)};addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(f)}},{passive:true});f()})();
 (function(){const m=document.getElementById('pm'),b=document.querySelector('.hb'),n=document.querySelector('.hdi .dn');if(!m||!b)return;
@@ -368,7 +348,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))c
 /* sayfa gecisi: ic linklerde yumusak cikis */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;
  const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;if(u.pathname===location.pathname)return;
- e.preventDefault();u.searchParams.set('v','1797106375');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
+ e.preventDefault();u.searchParams.set('v','1797106579');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
 addEventListener('pageshow',e=>{if(e.persisted){H.classList.remove('pt-out','pt-in','pt-reveal','ld','ld-out')}});
 const go=()=>{try{sessionStorage.removeItem('dc-pt');sessionStorage.setItem('dc-seen','1')}catch(_){}
  if(H.classList.contains('ld')){setTimeout(()=>{H.classList.add('ld-out');setTimeout(()=>H.classList.remove('ld','ld-out'),600)},650)}
