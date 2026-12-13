@@ -295,20 +295,14 @@ html.dk .ldr i{background:#fff}
       <div style="flex: 1 1 280px;">
         <p style="margin: 0 0 24px; line-height: 0;"><img src="img/decus-logo-white.svg" alt="DECUS" style="height: 28px; width: auto; display: block;"></p>
       </div>
-      <nav aria-label="Mağazalarımız" style="flex: 0 1 240px; display: flex; flex-direction: column; gap: 14px; font-size: 16px;">
-        <span style="font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 8px;">Mağazalarımız</span>
-        <a class="ul" href="iletisim.html">Antalya</a>
-        <a class="ul" href="iletisim.html">İstanbul</a>
-      </nav>
       <nav aria-label="Kurumsal" style="flex: 0 1 200px; display: flex; flex-direction: column; gap: 14px; font-size: 16px;">
         <span style="font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 8px;">DECUS Kitchen</span>
         <a class="ul" href="index.html#profesyoneller">Profesyoneller</a>
         <a class="ul" href="index.html#hakkimizda">Hakkımızda</a>
-        <a class="ul" href="#satis-sonrasi">Satış sonrası</a>
         <a class="ul" href="index.html#katalog">Katalog</a>
       </nav>
       <div style="flex: 0 1 240px; display: flex; flex-direction: column; gap: 14px; font-size: 16px;">
-        <span style="font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 8px;">İletişim</span>
+        <a class="ul" href="iletisim.html" style="font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 8px; align-self: flex-start;">İletişim</a>
         <a class="ul" href="mailto:mutfak@decus.com.tr">mutfak@decus.com.tr</a>
         <a class="ul" href="tel:+902123252000">0212 325 20 00</a>
         <a class="ul" href="index.html#instagram">Instagram</a>
@@ -338,7 +332,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))c
 /* sayfa gecisi: ic linklerde yumusak cikis */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;
  const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;if(u.pathname===location.pathname)return;
- e.preventDefault();u.searchParams.set('v','1797157439');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
+ e.preventDefault();u.searchParams.set('v','1797157637');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
 addEventListener('pageshow',e=>{if(e.persisted){H.classList.remove('pt-out','pt-in','pt-reveal','ld','ld-out')}});
 const go=()=>{try{sessionStorage.removeItem('dc-pt');sessionStorage.setItem('dc-seen','1')}catch(_){}
  if(H.classList.contains('ld')){setTimeout(()=>{H.classList.add('ld-out');setTimeout(()=>H.classList.remove('ld','ld-out'),600)},650)}
