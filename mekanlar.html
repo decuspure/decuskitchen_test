@@ -327,7 +327,7 @@ const P=[
  {id:'proje-14',cover:'img/antalya-2026-02.jpg',img:['img/antalya-2026-04.jpg','img/antalya-2026-01.jpg','img/antalya-2026-03.jpg','img/antalya-2026-02.jpg'],pos:'center 50%',alt:'Antalya, 2026 projesi: ışıklı raflı bar duvarı, mermer tezgâhlı bar ve ada, beyaz boy dolaplı mutfak',model:'',mekan:'Mutfak ve bar',konum:'Antalya',yil:'2026'},
  {id:'proje-15',cover:'img/antalya-2026-11.jpg',img:['img/antalya-2026-05.jpg','img/antalya-2026-06.jpg','img/antalya-2026-07.jpg','img/antalya-2026-08.jpg','img/antalya-2026-09.jpg','img/antalya-2026-10.jpg','img/antalya-2026-11.jpg'],pos:'center 50%',alt:'Antalya, 2026 projesi: ışıklı raflı ahşap kütüphane, kayar merdiven ve kitap rafları',model:'',mekan:'Kütüphane',konum:'Antalya',yil:'2026'},
  {id:'proje-16',cover:'img/emirgan-2026-01.jpg',img:['img/emirgan-2026-01.jpg','img/emirgan-2026-02.jpg','img/emirgan-2026-03.jpg','img/emirgan-2026-04.jpg'],pos:'center 50%',alt:'Emirgan, 2026 projesi: renkli camlı yeşil giriş kapısı, ankastre fırınlı boy dolaplar, ışıklı kiler dolabı ve mermer tezgâhlı mutfak',model:'',mekan:'Mutfak',konum:'Emirgan',yil:'2026'},
- {id:'proje-17',cover:'img/etiler-2026b-01.jpg',img:['img/etiler-2026b-01.jpg','img/etiler-2026b-02.jpg','img/etiler-2026b-03.jpg'],pos:'center 60%',alt:'Etiler, 2026 projesi: traverten kaplı teras mutfağı, ceviz dolaplı ve traverten adalı mutfak',model:'',mekan:'Mutfak ve teras',konum:'Etiler',yil:'2026'},
+ {id:'proje-17',cover:'img/etiler-2026b-03.jpg',img:['img/etiler-2026b-03.jpg','img/etiler-2026b-02.jpg','img/etiler-2026b-01.jpg'],pos:'center 50%',alt:'Etiler, 2026 projesi: traverten kaplı teras mutfağı, ceviz dolaplı ve traverten adalı mutfak',model:'',mekan:'Mutfak ve teras',konum:'Etiler',yil:'2026'},
 ];
 P.forEach((p,i)=>{p.no=String(i+1).padStart(2,'0');p.konum=p.konum||'Konum';p.yil=p.yil||'Yıl'});
 const L=document.getElementById('liste'),D=document.getElementById('detay'),H=document.getElementById('liste-baslik');
@@ -378,7 +378,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))c
 /* sayfa gecisi: ic linklerde yumusak cikis */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;
  const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;if(u.pathname===location.pathname)return;
- e.preventDefault();u.searchParams.set('v','1797410010');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
+ e.preventDefault();u.searchParams.set('v','1797410970');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
 addEventListener('pageshow',e=>{if(e.persisted){H.classList.remove('pt-out','pt-in','pt-reveal','ld','ld-out')}});
 const go=()=>{try{sessionStorage.removeItem('dc-pt');sessionStorage.setItem('dc-seen','1')}catch(_){}
  if(H.classList.contains('ld')){setTimeout(()=>{H.classList.add('ld-out');setTimeout(()=>H.classList.remove('ld','ld-out'),600)},650)}
