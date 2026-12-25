@@ -104,7 +104,7 @@ body:has(#hd.sub){padding-top:88px}
 .hbg{position:fixed;top:0;left:0;right:0;height:88px;z-index:54;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);opacity:0;pointer-events:none;transition:opacity .2s linear}
 .hdi{max-width:1440px;margin:0 auto;padding:0 calc(clamp(24px,5vw,96px) + 56px) 0 clamp(24px,5vw,96px);height:88px;display:flex;align-items:center;gap:40px;box-sizing:border-box}
 .hdi .lg{display:block;line-height:0;margin-right:auto}
-.hdi .lg img{height:24px;width:auto;display:block}
+.hdi .lg img{height:38px;width:auto;display:block}
 .hdi .dn{display:flex;gap:32px;font-size:15px;font-weight:400;transition:opacity .5s ease,visibility 0s 0s}
 .kn{display:flex;flex-wrap:wrap;gap:12px 32px;margin:0 0 40px;font-size:15px}
 .kn a[aria-current]{background-size:100% 1px}
@@ -150,7 +150,7 @@ html.dk .thm .t-l{font-weight:400;opacity:.6}
 .pnl .soc a{display:block;line-height:0;color:#000;transition:opacity .35s ease,transform .35s cubic-bezier(.22,.7,.2,1)}
 .pnl .soc a:hover{opacity:.6;transform:translateY(-2px)}
 .pnl .soc svg{width:20px;height:20px;display:block}
-@media (max-width:900px){.hb{top:14px}.hdi .dn{display:none!important}.pmx .pnl,.pmx .pbg{left:0}.pmx .pnl{padding-left:clamp(24px,5vw,96px)}.pnl .pgm{font-size:18px}}
+@media (max-width:900px){.hdi .lg img{height:30px}.hb{top:14px}.hdi .dn{display:none!important}.pmx .pnl,.pmx .pbg{left:0}.pmx .pnl{padding-left:clamp(24px,5vw,96px)}.pnl .pgm{font-size:18px}}
 </style>
 <style id="mot">
 /* Hareket katmani: hicbir sey tak diye acilip kapanmasin */
@@ -212,7 +212,7 @@ html.dk .ldr i{background:#fff}
 <!-- HEADER -->
 <header id="hd">
   <div class="hdi">
-    <a class="lg" href="index.html" aria-label="DECUS Kitchen ana sayfa"><img src="img/decus-logo.svg" alt="DECUS"></a>
+    <a class="lg" href="index.html" aria-label="DECUS Kitchen ana sayfa"><img src="img/decus-kitchen-logo.svg" alt="DECUS Kitchen"></a>
     <nav class="dn" aria-label="Ana menü">
       <a class="ul" href="decus.html">Decus</a>
       <a class="ul" href="mekanlar.html">Mekânlar</a>
@@ -329,7 +329,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))c
 /* sayfa gecisi: ic linklerde yumusak cikis */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;
  const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;if(u.pathname===location.pathname)return;
- e.preventDefault();u.searchParams.set('v','1798210546');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
+ e.preventDefault();u.searchParams.set('v','1798210648');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
 addEventListener('pageshow',e=>{if(e.persisted){H.classList.remove('pt-out','pt-in','pt-reveal','ld','ld-out')}});
 const go=()=>{try{sessionStorage.removeItem('dc-pt');sessionStorage.setItem('dc-seen','1')}catch(_){}
  if(H.classList.contains('ld')){setTimeout(()=>{H.classList.add('ld-out');setTimeout(()=>H.classList.remove('ld','ld-out'),600)},650)}
