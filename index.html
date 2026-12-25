@@ -89,34 +89,29 @@ img{max-width:100%}
 .gtx p{font-size:19px;line-height:1.6;max-width:680px;margin:0 0 18px}
 </style>
 <style id="hdx">
-#hd,#hd.sc,#hd.sub{position:fixed!important;top:0;left:0;right:0;z-index:60!important;background:transparent!important;box-shadow:none!important;border:0!important;color:#fff}
-#hd a{color:#fff}
+#hd,#hd.sc,#hd.sub{position:fixed!important;top:0;left:0;right:0;z-index:60!important;background:transparent!important;box-shadow:none!important;border:0!important;color:#000}
+#hd a{color:#000}
 #hd a,#hd .lg img{transition:color .5s ease,filter .5s ease}
 #hd .dn a{text-shadow:none}
-#hd .lg img{filter:brightness(0) invert(1)}
+#hd .lg img{filter:none}
 html.dk #hd,html.dk #hd a,html.dk .hb{color:#fff}
 html.dk #hd .dn a{text-shadow:none}
-html.dk #hd .lg img{filter:brightness(0) invert(1)}
+html.dk #hd .lg img{filter:invert(1)}
 #hd{transition:opacity .4s ease}
 html:is(.pt-in,.pt-out) #hd{opacity:0;transition:opacity .2s ease}
 html.dk .hb{filter:none}
 body:has(#hd.sub){padding-top:88px}
-.hbg{position:fixed;top:0;left:0;right:0;height:88px;z-index:54;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);opacity:0;pointer-events:none;transition:opacity .2s linear}
+.hbg{position:fixed;top:0;left:0;right:0;height:88px;z-index:54;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);opacity:0;pointer-events:none;transition:opacity .2s linear}
 .hdi{max-width:1440px;margin:0 auto;padding:0 calc(clamp(24px,5vw,96px) + 56px) 0 clamp(24px,5vw,96px);height:88px;display:flex;align-items:center;gap:40px;box-sizing:border-box}
-.hdi .lg{display:inline-flex;flex-direction:column;align-items:stretch;gap:6px;line-height:1;margin-right:auto}
+.hdi .lg{display:block;line-height:0;margin-right:auto}
 .hdi .lg img{height:24px;width:auto;display:block}
-.hdi .lgk{display:flex;justify-content:space-between;font-size:9px;font-weight:500;line-height:1;color:#fff;padding:0 1px}
-body:has(#hd.sub) .hbg{opacity:1!important;background:#000}
-body:not(:has(#hd.sub)) #hd::before{content:"";position:absolute;top:0;left:0;right:0;height:150px;background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,0));pointer-events:none;z-index:-1}
 .hdi .dn{display:flex;gap:32px;font-size:15px;font-weight:400;transition:opacity .5s ease,visibility 0s 0s}
 .kn{display:flex;flex-wrap:wrap;gap:12px 32px;margin:0 0 40px;font-size:15px}
 .kn a[aria-current]{background-size:100% 1px}
 html.menu-on .hdi .dn,html.nav-off .hdi .dn{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s .45s}
 .ddm a:nth-child(5){transition-delay:.2s}
 /* 3 cizgi: esit cizgiler, acilinca orta kaybolur, ust-alt donerek capraz olur */
-.hb{position:fixed;top:22px;right:clamp(14px,2vw,32px);z-index:100;appearance:none;background:none;border:0;padding:0;width:44px;height:44px;cursor:pointer;color:#fff;filter:none}
-.hb.x{color:#000}
-html.dk .hb.x{color:#fff}
+.hb{position:fixed;top:22px;right:clamp(14px,2vw,32px);z-index:100;appearance:none;background:none;border:0;padding:0;width:44px;height:44px;cursor:pointer;color:#000;filter:none}
 .hb i,.hb i::before,.hb i::after{position:absolute;left:50%;width:22px;height:1.5px;margin-left:-11px;background:currentColor}
 .hb i{top:50%;margin-top:-.75px;transition:background-color .2s .3s}
 .hb i::before,.hb i::after{content:"";left:0;margin-left:0;transition:top .3s cubic-bezier(.4,0,.2,1) .3s,transform .3s cubic-bezier(.4,0,.2,1) 0s}
@@ -155,7 +150,7 @@ html.dk .thm .t-l{font-weight:400;opacity:.6}
 .pnl .soc a{display:block;line-height:0;color:#000;transition:opacity .35s ease,transform .35s cubic-bezier(.22,.7,.2,1)}
 .pnl .soc a:hover{opacity:.6;transform:translateY(-2px)}
 .pnl .soc svg{width:20px;height:20px;display:block}
-@media (max-width:900px){.hdi .lgk{font-size:7px}.hdi .lg{gap:4px}.hb{top:14px}.hdi .dn{display:none!important}.pmx .pnl,.pmx .pbg{left:0}.pmx .pnl{padding-left:clamp(24px,5vw,96px)}.pnl .pgm{font-size:18px}}
+@media (max-width:900px){.hb{top:14px}.hdi .dn{display:none!important}.pmx .pnl,.pmx .pbg{left:0}.pmx .pnl{padding-left:clamp(24px,5vw,96px)}.pnl .pgm{font-size:18px}}
 </style>
 <style id="mot">
 /* Hareket katmani: hicbir sey tak diye acilip kapanmasin */
@@ -217,7 +212,7 @@ html.dk .ldr i{background:#fff}
 <!-- HEADER -->
 <header id="hd">
   <div class="hdi">
-    <a class="lg" href="index.html" aria-label="DECUS Kitchen ana sayfa"><img src="img/decus-logo.svg" alt="DECUS"><span class="lgk" aria-hidden="true"><b>K</b><b>I</b><b>T</b><b>C</b><b>H</b><b>E</b><b>N</b></span></a>
+    <a class="lg" href="index.html" aria-label="DECUS Kitchen ana sayfa"><img src="img/decus-logo.svg" alt="DECUS"></a>
     <nav class="dn" aria-label="Ana menü">
       <a class="ul" href="decus.html">Decus</a>
       <a class="ul" href="mekanlar.html">Mekânlar</a>
@@ -334,7 +329,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))c
 /* sayfa gecisi: ic linklerde yumusak cikis */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;
  const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;if(u.pathname===location.pathname)return;
- e.preventDefault();u.searchParams.set('v','1798210457');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
+ e.preventDefault();u.searchParams.set('v','1798210546');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
 addEventListener('pageshow',e=>{if(e.persisted){H.classList.remove('pt-out','pt-in','pt-reveal','ld','ld-out')}});
 const go=()=>{try{sessionStorage.removeItem('dc-pt');sessionStorage.setItem('dc-seen','1')}catch(_){}
  if(H.classList.contains('ld')){setTimeout(()=>{H.classList.add('ld-out');setTimeout(()=>H.classList.remove('ld','ld-out'),600)},650)}
