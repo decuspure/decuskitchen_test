@@ -236,9 +236,7 @@ html.dk .ldr i{background:#fff}
 <section id="top" style="position: relative; height: 900px; background: #000; color: #fff;">
   <img class="hs on" src="img/giris-yeni-1.jpg" alt="Meşe kaplamalı mutfak, açık raflı ada ve sarkıt lambalar" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; object-position: center 55%;">
   <img class="hs h2k" src="img/giris-yeni-2.jpg" alt="Beyaz dolaplı, siyah tezgâhlı mutfak ve mermer zemin" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;">
-  <div style="position: absolute; left: 0; right: 0; bottom: 0; max-width: 1440px; margin: 0 auto; padding: 0 clamp(24px, 5vw, 96px) 72px; box-sizing: border-box;">
-    <h1 style="margin: 0; max-width: 980px; font-size: clamp(30px, 5vw, 72px); white-space: nowrap; line-height: 0.95; font-weight: 200; letter-spacing: -0.02em;">Mutfakta biz varız.</h1>
-  </div>
+  <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0">DECUS Kitchen</h1>
 </section>
 
 <!-- 2 BELIEF -->
@@ -329,7 +327,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))c
 /* sayfa gecisi: ic linklerde yumusak cikis */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;
  const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;if(u.pathname===location.pathname)return;
- e.preventDefault();u.searchParams.set('v','1798469164');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
+ e.preventDefault();u.searchParams.set('v','1798469568');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
 addEventListener('pageshow',e=>{if(e.persisted){H.classList.remove('pt-out','pt-in','pt-reveal','ld','ld-out')}});
 const go=()=>{try{sessionStorage.removeItem('dc-pt');sessionStorage.setItem('dc-seen','1')}catch(_){}
  if(H.classList.contains('ld')){setTimeout(()=>{H.classList.add('ld-out');setTimeout(()=>H.classList.remove('ld','ld-out'),600)},650)}
