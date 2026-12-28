@@ -281,18 +281,8 @@ html.dk .ldr i{background:#fff}
 </section>
 
 <section class="dx">
-  <p style="margin: 0 0 24px; font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;">Hikâyemiz</p>
-  <h2>Türkiye'de yapılan, yaşanmak için tasarlanan mutfaklar.</h2>
-  <p class="t">DECUS, her mutfağı içinde yaşanacak bir mekân olarak ele alıyor. Bugün İstanbul ve Antalya'daki mağazalarımızla, mutfağını birlikte düşünmek isteyen herkesi ağırlıyoruz.</p>
-</section>
-
-<section class="dx" style="padding-top: 0;">
   <div class="dsplit">
-    <div>
-      <p style="margin: 0 0 24px; font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;">Değerlerimiz</p>
-      <h2>Mekân. Fonksiyon. Estetik. Kültür.</h2>
-      <p class="t">Mutfağa mekânın kendisinden başlıyor; onu günlük hayatı kolaylaştıran bir düzenle, zamana dayanan bir estetikle ve misafirin ağırlandığı, sofranın paylaşıldığı bir kültürle kuruyoruz.</p>
-    </div>
+    <p style="margin: 0; font-size: clamp(22px, 2vw, 30px); line-height: 1.45; font-weight: 300; letter-spacing: -0.01em;">1987'den bu yana süregelen tecrübemiz ve evlerine konuk olduğumuz insanlarla şekillendik. Bu birikimle her mutfağa, bulunduğu evden başlıyor; onu günlük hayatı kolaylaştıran bir düzenle, zamana dayanan bir estetikle ve sofranın paylaşıldığı bir kültürle kuruyoruz.</p>
     <img src="img/corba.jpg" alt="Beyaz keten örtü üzerinde porselen kasede çorba, ekmek ve gümüş kaşık" loading="lazy">
   </div>
 </section>
@@ -360,7 +350,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))c
 /* sayfa gecisi: ic linklerde yumusak cikis */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;
  const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;if(u.pathname===location.pathname)return;
- e.preventDefault();u.searchParams.set('v','1798471652');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
+ e.preventDefault();u.searchParams.set('v','1798472366');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
 addEventListener('pageshow',e=>{if(e.persisted){H.classList.remove('pt-out','pt-in','pt-reveal','ld','ld-out')}});
 const go=()=>{try{sessionStorage.removeItem('dc-pt');sessionStorage.setItem('dc-seen','1')}catch(_){}
  if(H.classList.contains('ld')){setTimeout(()=>{H.classList.add('ld-out');setTimeout(()=>H.classList.remove('ld','ld-out'),600)},650)}
