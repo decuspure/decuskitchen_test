@@ -280,12 +280,21 @@ html.dk .ldr i{background:#fff}
   </div>
 </section>
 
-<section class="dx">
-  <div class="dsplit">
-    <p style="margin: 0; font-size: clamp(22px, 2vw, 30px); line-height: 1.45; font-weight: 300; letter-spacing: -0.01em;">1987'den bu yana süregelen tecrübemiz ve evlerine konuk olduğumuz insanlarla şekillendik. Bu birikimle her mutfağa, bulunduğu evden başlıyor; onu günlük hayatı kolaylaştıran bir düzenle, zamana dayanan bir estetikle ve sofranın paylaşıldığı bir kültürle kuruyoruz.</p>
-    <img src="img/corba.jpg" alt="Beyaz keten örtü üzerinde porselen kasede çorba, ekmek ve gümüş kaşık" loading="lazy">
-  </div>
+<section class="dx" style="padding-bottom: 0;">
+  <p style="margin: 0; font-size: clamp(26px, 3vw, 44px); line-height: 1.3; font-weight: 200; letter-spacing: -0.015em;">1987'den bu yana süregelen tecrübemiz ve evlerine konuk olduğumuz insanlarla şekillendik. Bu birikimle her mutfağa, bulunduğu evden başlıyor; onu günlük hayatı kolaylaştıran bir düzenle, zamana dayanan bir estetikle ve sofranın paylaşıldığı bir kültürle kuruyoruz.</p>
 </section>
+<style>
+.fb4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%;margin:clamp(64px,8vw,120px) 0 clamp(80px,9vw,140px)}
+.fb4 > *{width:100%;height:600px;display:block;object-fit:cover}
+.fb4 .fb-slot{background:#f2f2f2}
+@media (max-width:760px){.fb4{grid-template-columns:1fr 1fr}.fb4 > *{height:280px}}
+</style>
+<div class="fb4">
+  <img src="img/decus-atolye.jpg" alt="Atölyede, sırtında DECUS Kitchen yazan bir usta tezgâhtaki kapak parçalarını kontrol ediyor" loading="lazy" style="object-position: 62% 55%;">
+  <div class="fb-slot" aria-hidden="true"></div>
+  <div class="fb-slot" aria-hidden="true"></div>
+  <div class="fb-slot" aria-hidden="true"></div>
+</div>
 
 <section class="dx" style="border-top: 1px solid #000;">
   <div class="dsplit">
@@ -350,7 +359,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))c
 /* sayfa gecisi: ic linklerde yumusak cikis */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;
  const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;if(u.pathname===location.pathname)return;
- e.preventDefault();u.searchParams.set('v','1798472366');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
+ e.preventDefault();u.searchParams.set('v','1798473373');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
 addEventListener('pageshow',e=>{if(e.persisted){H.classList.remove('pt-out','pt-in','pt-reveal','ld','ld-out')}});
 const go=()=>{try{sessionStorage.removeItem('dc-pt');sessionStorage.setItem('dc-seen','1')}catch(_){}
  if(H.classList.contains('ld')){setTimeout(()=>{H.classList.add('ld-out');setTimeout(()=>H.classList.remove('ld','ld-out'),600)},650)}
