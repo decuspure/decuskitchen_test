@@ -286,14 +286,13 @@ html.dk .ldr i{background:#fff}
 <style>
 .fb4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:100%;margin:clamp(64px,8vw,120px) 0 clamp(80px,9vw,140px)}
 .fb4 > *{width:100%;height:600px;display:block;object-fit:cover}
-.fb4 .fb-slot{background:#f2f2f2}
 @media (max-width:760px){.fb4{grid-template-columns:1fr 1fr}.fb4 > *{height:280px}}
 </style>
 <div class="fb4">
-  <img src="img/decus-atolye.jpg" alt="Atölyede, sırtında DECUS Kitchen yazan bir usta tezgâhtaki kapak parçalarını kontrol ediyor" loading="lazy" style="object-position: 62% 55%;">
-  <div class="fb-slot" aria-hidden="true"></div>
-  <div class="fb-slot" aria-hidden="true"></div>
-  <div class="fb-slot" aria-hidden="true"></div>
+  <img src="img/uretim-01.jpg" alt="Atölyede bir usta zımpara makinesiyle MDF panelin yüzeyini düzeltiyor, siyah beyaz" loading="lazy" style="object-position: 25% 50%;">
+  <img src="img/uretim-02.jpg" alt="Fabrikada DECUS Kitchen montlu bir usta, kesilmiş çıta ve kapak parçalarının olduğu tezgâhta çalışıyor, siyah beyaz" loading="lazy" style="object-position: 72% 60%;">
+  <img src="img/uretim-03.jpg" alt="Yüksek tavanlı fabrika salonunda pencerelerden süzülen ışık, toz emme boruları ve kesim makineleri, siyah beyaz" loading="lazy" style="object-position: 45% 55%;">
+  <img src="img/uretim-04.jpg" alt="Üst üste istiflenmiş ahşap kereste, yakın çekim, siyah beyaz" loading="lazy" style="object-position: 50% 50%;">
 </div>
 
 <section class="dx" style="border-top: 1px solid #000;">
@@ -359,7 +358,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))c
 /* sayfa gecisi: ic linklerde yumusak cikis */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;
  const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;if(u.pathname===location.pathname)return;
- e.preventDefault();u.searchParams.set('v','1798473373');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
+ e.preventDefault();u.searchParams.set('v','1798474379');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
 addEventListener('pageshow',e=>{if(e.persisted){H.classList.remove('pt-out','pt-in','pt-reveal','ld','ld-out')}});
 const go=()=>{try{sessionStorage.removeItem('dc-pt');sessionStorage.setItem('dc-seen','1')}catch(_){}
  if(H.classList.contains('ld')){setTimeout(()=>{H.classList.add('ld-out');setTimeout(()=>H.classList.remove('ld','ld-out'),600)},650)}
