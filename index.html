@@ -261,29 +261,14 @@ html.dk .ldr i{background:#fff}
 </section>
 
 <!-- 7 FOOTER -->
-<footer id="profesyoneller" class="inv" style="background: #000; color: #fff; border-top: 1px solid #fff;">
-  <div style="max-width: 1440px; margin: 0 auto; padding: 96px clamp(24px, 5vw, 96px) 48px; box-sizing: border-box;">
-    <div style="display: flex; gap: 64px; flex-wrap: wrap; justify-content: space-between;">
-      <div style="flex: 1 1 280px;">
-        <p style="margin: 0 0 24px; line-height: 0;"><img src="img/decus-logo-white.svg" alt="DECUS" style="height: 28px; width: auto; display: block;"></p>
-      </div>
-      <nav aria-label="Kurumsal" style="flex: 0 1 200px; display: flex; flex-direction: column; gap: 14px; font-size: 16px;">
-        <span style="font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 8px;">DECUS Kitchen</span>
-        <a class="ul" href="#profesyoneller">Profesyoneller</a>
-        <a class="ul" href="#hakkimizda">Hakkımızda</a>
-        <a class="ul" href="#katalog">Katalog</a>
-      </nav>
-      <div style="flex: 0 1 240px; display: flex; flex-direction: column; gap: 14px; font-size: 16px;">
-        <a class="ul" href="iletisim.html" style="font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 8px; align-self: flex-start;">İletişim</a>
-        <a class="ul" href="mailto:mutfak@decus.com.tr">mutfak@decus.com.tr</a>
-        <a class="ul" href="tel:+902123252000">0212 325 20 00</a>
-        <a class="ul" href="#instagram">Instagram</a>
-      </div>
-    </div>
-    <div style="display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-top: 96px; padding-top: 24px; border-top: 1px solid #fff; font-size: 13px;">
-      <span>© DECUS</span>
-      <span style="display: flex; gap: 24px; flex-wrap: wrap;"><a class="ul" href="#kvkk">KVKK</a><a class="ul" href="#gizlilik">Gizlilik</a><a class="ul" href="#cerez">Çerezler</a></span>
-    </div>
+<footer class="inv" style="background: #000; color: #fff; border-top: 1px solid #fff;">
+  <div style="max-width: 1440px; margin: 0 auto; padding: 80px clamp(24px, 5vw, 96px); box-sizing: border-box; display: flex; gap: 40px 64px; flex-wrap: wrap; justify-content: space-between; align-items: center;">
+    <p style="margin: 0; line-height: 0;"><img src="img/decus-logo-white.svg" alt="DECUS" style="height: 28px; width: auto; display: block;"></p>
+    <nav aria-label="Alt menü" style="display: flex; gap: 20px 40px; flex-wrap: wrap; align-items: center; font-size: 16px;">
+      <a class="ul" href="decus.html">Hakkımızda</a>
+      <a class="ul" href="iletisim.html">İletişim</a>
+      <a class="ul" href="https://www.instagram.com/decuskitchen_tr/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke="none"/></svg>decuskitchen_tr</a>
+    </nav>
   </div>
 </footer>
 
@@ -327,7 +312,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('on'))c
 /* sayfa gecisi: ic linklerde yumusak cikis */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;
  const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/\.html$|\/$/.test(u.pathname))return;if(u.pathname===location.pathname)return;
- e.preventDefault();u.searchParams.set('v','1798625622');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
+ e.preventDefault();u.searchParams.set('v','1798719019');if(R){location.href=u.href;return}try{sessionStorage.setItem('dc-pt','1')}catch(_){}H.classList.add('pt-out');setTimeout(()=>{location.href=u.href},380)});
 addEventListener('pageshow',e=>{if(e.persisted){H.classList.remove('pt-out','pt-in','pt-reveal','ld','ld-out')}});
 const go=()=>{try{sessionStorage.removeItem('dc-pt');sessionStorage.setItem('dc-seen','1')}catch(_){}
  if(H.classList.contains('ld')){setTimeout(()=>{H.classList.add('ld-out');setTimeout(()=>H.classList.remove('ld','ld-out'),600)},650)}
